@@ -62,6 +62,7 @@ label.f input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px
 .btn{border:0;background:var(--accent);color:var(--accent-fg);padding:14px 18px;border-radius:12px;font-weight:700;font-size:16px;width:100%}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:var(--surface2);color:var(--fg)}
+.btn.danger{background:var(--down);color:#ffffff}
 .btn.sm{width:auto;padding:8px 14px;font-size:14px;border-radius:10px}
 
 /* app */
@@ -135,6 +136,7 @@ svg.spark{width:100%;height:96px;display:block;background:var(--surface2);border
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .admin-actions button{border:0;border-radius:9px;padding:8px 11px;font-weight:700;background:var(--accent);color:var(--accent-fg)}
 .admin-actions button.reject{background:var(--surface2);color:var(--down);border:1px solid var(--line)}
+.admin-actions button.blocked-btn{background:var(--down);color:#ffffff}
 .admin-stat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .admin-stat .card{padding:12px}
 .admin-stat strong{font:700 22px var(--font-display)}
@@ -198,7 +200,7 @@ main{gap:15px;padding-top:20px}
 
 .tabs-in{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{min-width:0;white-space:nowrap}.admin-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:7px 8px max(8px,env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}.admin-nav button{min-width:0;min-height:44px;padding:6px 2px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--muted);font:inherit;font-size:11px}.admin-nav .selected{color:var(--accent);border-color:var(--accent)}main{padding-bottom:135px}.payment-image{display:block;width:240px;max-width:100%;max-height:330px;object-fit:contain;margin:12px auto;border-radius:10px}.inline-proof{grid-column:1/-1;min-width:0;width:100%;text-align:left;border-top:1px solid var(--line);padding-top:12px}.request-card{display:grid;grid-template-columns:1fr;gap:12px;padding:14px 0;overflow-wrap:anywhere}.request-card>div{min-width:0;text-align:left!important}.request-card .admin-actions{display:flex;flex-wrap:wrap;gap:7px}.deposit-timer{font-size:28px;color:var(--accent)}select{width:100%;padding:12px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px}@media(max-width:600px){.admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.admin-actions button{font-size:11px;padding:9px 5px;min-height:40px}.admin-user-card{display:block}.admin-user-card>div{text-align:left!important}.admin-stat .card{padding:12px}.sh-h h2{font-size:19px}.request-card .btn{font-size:12px;padding:10px}.tabs button{font-size:12px}}.action-dialog{box-sizing:border-box;width:calc(100% - 28px);max-width:420px;max-height:90dvh;overflow:auto;margin:auto;border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px #0007}.action-dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}.dialog-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.dialog-title h2{font-size:21px;margin:0}.dialog-close{border:0;border-radius:50%;width:38px;height:38px;background:var(--surface2);color:var(--muted);font-size:25px}.dialog-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:5px}.dialog-actions button{min-height:46px;font-size:14px}.wallet-summary{display:grid;gap:7px;padding:16px;border-radius:14px;background:var(--surface2);margin:6px 0}.wallet-summary span{font-size:13px;color:var(--muted)}.wallet-summary strong{font-size:25px;color:var(--accent)}.money-input{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--surface2)}.money-input>span{font-size:28px;color:var(--accent)}.action-dialog .money-input input{border:0;outline:0;background:transparent;box-shadow:none;width:100%;min-width:0;font-size:30px;padding:4px;color:inherit}.amount-options{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.amount-options button{min-height:42px;padding:7px 2px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;color:var(--accent);font-size:12px}.action-dialog .pin-input{font-size:25px;text-align:center;letter-spacing:9px;min-height:56px;box-sizing:border-box}.action-dialog input{font-size:16px}.action-dialog .err:empty{display:none}.app-message{box-sizing:border-box;width:calc(100% - 40px);max-width:365px;margin:auto;padding:30px 23px 22px;border:1px solid var(--line);border-radius:25px;background:var(--surface);color:var(--text);text-align:center;box-shadow:0 25px 90px #0006;animation:message-enter .2s ease-out}.app-message::backdrop{background:#0009;backdrop-filter:blur(5px)}.message-mark{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 19px;border-radius:50%;background:var(--surface2);color:var(--accent);border:1px solid var(--line)}.message-mark svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.message-info .message-mark{color:#d49b38}.app-message h2{font-size:21px;line-height:1.5;margin:0 0 10px}.app-message p{font-size:14px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere;margin:9px 0}.app-message .message-amount{font-size:35px;font-weight:750;color:var(--accent);margin:12px 0}.app-message .message-note{font-size:12px;padding:10px;border-radius:11px;background:var(--surface2)}.app-message .message-ok{display:block;width:100%;min-height:46px;border-radius:13px;margin-top:23px;font-size:15px}.app-message button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}#accountVeil .sheet{border-radius:22px;padding:22px;max-height:88dvh;overflow:auto}#accountVeil input[type=password]{font-size:19px;letter-spacing:4px;min-height:49px;box-sizing:border-box}#accountVeil input{font-size:16px}@keyframes message-enter{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.app-message{animation:none}}.history-links{display:grid;gap:9px;margin-top:14px}.history-links button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);color:var(--fg);text-align:left}.history-links button>span:first-child{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--surface);color:var(--accent);font-size:21px;font-weight:700}.history-links button>span:nth-child(2){display:grid;gap:1px;flex:1}.history-links small{font-size:12px;color:var(--muted)}.history-links button>b{font-size:23px;color:var(--muted)}.history-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.history-head h2{margin:0}.history-head .note{margin:2px 0 0}.back-btn{width:38px;height:38px;border:0;border-radius:11px;background:var(--surface2);color:var(--accent);font-size:22px}.history-item{padding:13px 0;border-top:1px solid var(--line)}.history-item:first-child{border-top:0}.history-item-top,.history-item-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.history-item>span{display:block;margin:3px 0 8px;color:var(--muted);font-size:12px}.history-item-bottom .btn{flex:none;text-decoration:none;text-align:center}
 
-/* Admin Request Clickable List Styles */
+/* Admin Request Clickable List & Badges */
 .req-summary-row {
   display: flex;
   justify-content: space-between;
@@ -225,6 +227,26 @@ main{gap:15px;padding-top:20px}
   background: var(--surface2);
   color: var(--accent);
 }
+.blocked-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--down);
+  color: #ffffff;
+  margin-left: 6px;
+}
+.reset-box {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 </style>
 </head>
 <body>
@@ -233,7 +255,8 @@ main{gap:15px;padding-top:20px}
 
 <script>
 /* ---- Edit these two lines to show your real help number and channel link on the Profile tab ---- */
-var CONFIG = { support: "", channel: "", channelTitle: "ऑफिशियल चैनल", depositTitle: "पैसे जमा करने की जानकारी", depositUrl: "", withdrawTitle: "पैसे निकालने की जानकारी", withdrawUrl: "", adTitle: "", adText: "", adImage: "", adUrl: "" };
+var DEFAULT_CONFIG = { support: "", channel: "", channelTitle: "ऑफिशियल चैनल", depositTitle: "पैसे जमा करने की जानकारी", depositUrl: "", withdrawTitle: "पैसे निकालने की जानकारी", withdrawUrl: "", adTitle: "", adText: "", adImage: "", adUrl: "" };
+var CONFIG = Object.assign({}, DEFAULT_CONFIG);
 
 var START_BALANCE = 0, TRADE_SECONDS = 60, POINTS = [100, 50, 30], FIXED_PCT = 4, MIN_STAKE = 1000;
 var COMMISSION_RATES = [10, 5, 3];
@@ -282,7 +305,11 @@ async function initServerData(){
   Object.keys(CONFIG).forEach(function(k){ if(db.settings[k]!==undefined) CONFIG[k]=db.settings[k]; });
   try {
     var savedSession = sessionStorage.getItem(KEY + '_session');
-    if (savedSession && db.users[savedSession]) db.session = savedSession;
+    if (savedSession && db.users[savedSession] && !db.users[savedSession].blocked) {
+      db.session = savedSession;
+    } else {
+      db.session = null;
+    }
   } catch(e){}
   settleExpired();
   onHash();
@@ -290,11 +317,26 @@ async function initServerData(){
 function hash(s){ var h = 5381; for (var i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))|0; return String(h); }
 function inr(n){ return "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits:2, minimumFractionDigits:2}); }
 function price(n){ return "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits: n<1000?2:0}); }
-function me(){ return db.session ? db.users[db.session] : null; }
+
+function me(){
+  if (!db.session) return null;
+  var u = db.users[db.session];
+  if (!u || u.blocked) {
+    var wasBlocked = u && u.blocked;
+    db.session = null;
+    try { sessionStorage.removeItem(KEY + '_session'); } catch(e){}
+    if (wasBlocked) {
+      setTimeout(function(){
+        showAppMessage("आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है।", { title: "अकाउंट ब्लॉक है", type: "info" });
+      }, 50);
+    }
+    return null;
+  }
+  return u;
+}
+
 function lockedOf(u){ return Math.max(0, Number(u && u.lockedAmount) || 0); }
 function depositHoldOf(u){ return Math.max(0, Number(u && u.depositHoldAmount) || 0); }
-// जमा की मूल राशि depositHoldAmount में सुरक्षित रहती है। ट्रेडिंग में यह राशि इस्तेमाल हो सकती है,
-// लेकिन निकासी योग्य बैलेंस में केवल deposit hold और सामान्य admin lock से ऊपर की रकम आती है।
 function withdrawableOf(u){ return Math.max(0, Number(u && u.balance || 0) - lockedOf(u) - depositHoldOf(u)); }
 function availableOf(u){ return Math.max(0, Number(u && u.balance || 0) - lockedOf(u)); }
 function safeText(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -336,13 +378,11 @@ function referralCommission(u){
   return Math.round(total * 100) / 100;
 }
 
-/* किसी यूज़र के पहले approved deposit पर 3 levels का referral bonus */
 function awardReferralBonuses(depositUser, request){
   if (!depositUser || depositUser.referralBonusPaidAt) return;
   var depositAmount = Number(request && request.amount || 0);
   if (!Number.isFinite(depositAmount) || depositAmount <= 0) return;
 
-  // एक ही यूज़र के पहले approved deposit पर ही बोनस दिया जाएगा।
   depositUser.referralBonusPaidAt = Date.now();
   if (!depositUser.ref || db.settings.referralEnabled === false) return;
 
@@ -355,8 +395,6 @@ function awardReferralBonuses(depositUser, request){
     var bonus = Math.round(depositAmount * COMMISSION_RATES[level]) / 100;
     bonus = Math.round(bonus * 100) / 100;
     if (bonus > 0){
-      // बोनस balance में जुड़ता है, depositHoldAmount में नहीं;
-      // इसलिए यह निकासी योग्य रहेगा।
       referrer.balance = Math.round((Number(referrer.balance || 0) + bonus) * 100) / 100;
       referrer.points = Math.round((Number(referrer.points || 0) + bonus) * 100) / 100;
       if (!Array.isArray(referrer.referralLedger)) referrer.referralLedger = [];
@@ -440,13 +478,14 @@ function submitAuth(){
   if (authMode==="login"){
     var u = db.users[phone];
     if (!u || u.pw !== hash(pass)) { err.textContent = "नंबर या पासवर्ड ग़लत है।"; return; }
+    if (u.blocked) { err.textContent = "आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है।"; return; }
     db.session = phone; save(); route = "home"; settleExpired(); render(); return;
   }
   if (db.users[phone]) { err.textContent = "यह नंबर पहले से रजिस्टर है। लॉगिन करें।"; return; }
   var rc = (document.getElementById("rcode").value || "").trim().toUpperCase(), ref = "";
   if (rc && db.settings.referralEnabled===false){ err.textContent = "रेफ़रल सुविधा फिलहाल बंद है।"; return; }
   if (rc){ if (!codeOwner(rc)) { err.textContent = "यह रेफ़र कोड नहीं मिला। सही कोड डालें या खाली छोड़ दें।"; return; } ref = rc; }
-  db.users[phone] = { phone: phone, pw: hash(pass), code: newCode(), ref: ref, balance: START_BALANCE, points: 0, trades: [], requests: [], active: null, joined: Date.now() };
+  db.users[phone] = { phone: phone, pw: hash(pass), code: newCode(), ref: ref, balance: START_BALANCE, points: 0, trades: [], requests: [], active: null, blocked: false, joined: Date.now() };
   db.session = phone; save(); route = "home"; render();
 }
 
@@ -475,7 +514,7 @@ function homeView(u){
   return s;
 }
 
-/* ---- internal transfer: local preview only ---- */
+/* ---- internal transfer ---- */
 function transferView(u){
   if(db.settings.transferEnabled===false) return '<div class="card"><h2>पैसा ट्रांसफर बंद है</h2><p class="note">एडमिन ने फिलहाल यूज़र-टू-यूज़र ट्रांसफर बंद किया है।</p></div>';
   var history=(u.transfers||[]).slice(0,10).map(function(t){return '<div class="row"><div class="l"><strong>'+(t.direction==="sent"?'भेजा':'प्राप्त')+' · '+safeText(t.otherPhone)+'</strong><span>'+safeText(t.date||'')+'</span></div><strong class="num">'+inr(t.amount)+'</strong></div>';}).join('');
@@ -534,7 +573,7 @@ function profileView(u){
     '<p class="note">हमारे प्लेटफॉर्म से जुड़ने के लिए आपका बहुत-बहुत धन्यवाद! ❤️</p>';
 }
 
-/* ---- admin transaction history: derived from locally stored preview records ---- */
+/* ---- admin transaction history ---- */
 function userTransactionRows(u){
   var rows=[];
   (u.requests||[]).forEach(function(r){rows.push({time:r.createdAt||0,date:r.date||'',type:r.type==='deposit'?'DEPOSIT':'WITHDRAWAL',amount:Number(r.amount||0),status:r.status||'लंबित',detail:r.type==='withdraw'&&r.bank?('बैंक: '+(r.bank.bankName||'')+' · खाता: '+(r.bank.account||'')):'Deposit request'});});
@@ -550,56 +589,68 @@ function adminUserTransactionView(phone){
   (u.trades||[]).forEach(function(t){profit+=Number(t.pnl||0);});
   var out='<div class="card" id="adminTxDetail"><div class="sh-h"><div><h2>Transaction Details</h2><span class="hint">यूज़र: +91 '+safeText(u.phone)+'</span></div><button class="btn sm ghost" data-act="close-user-transactions">बंद करें</button></div>'+
   '<div class="admin-stat"><div class="card"><span class="hint">Approved Deposit</span><br><strong>'+inr(dep)+'</strong></div><div class="card"><span class="hint">Approved Withdrawal</span><br><strong>'+inr(wd)+'</strong></div><div class="card"><span class="hint">Transfer Sent</span><br><strong>'+inr(sent)+'</strong></div><div class="card"><span class="hint">Transfer Received</span><br><strong>'+inr(received)+'</strong></div><div class="card"><span class="hint">Trade P/L (recorded)</span><br><strong>'+inr(profit)+'</strong></div><div class="card"><span class="hint">कुल रिकॉर्ड</span><br><strong>'+rows.length+'</strong></div></div>'+
-  '<p class="note">सभी उपलब्ध लोकल रिकॉर्ड तारीख के अनुसार। पुराने रिकॉर्ड जो पहले सेव नहीं हुए थे, वे यहाँ नहीं दिखेंगे।</p><button class="btn sm" data-act="export-user-transactions" data-user="'+safeText(u.phone)+'">इस यूज़र की Transaction CSV डाउनलोड करें</button>';
+  '<p class="note">सभी उपलब्ध लोकल रिकॉर्ड तारीख के अनुसार।</p><button class="btn sm" data-act="export-user-transactions" data-user="'+safeText(u.phone)+'">इस यूज़र की Transaction CSV डाउनलोड करें</button>';
   if(!rows.length)out+='<p class="empty">इस यूज़र का कोई transaction record नहीं मिला।</p>';
   rows.forEach(function(r){out+='<div class="row"><div class="l"><strong>'+safeText(r.type)+'</strong><span>'+safeText(r.date)+'</span><span>'+safeText(r.detail)+'</span><span>स्थिति: '+safeText(r.status)+'</span></div><strong class="num">'+inr(r.amount)+'</strong></div>';});
   return out+'</div>';
 }
-/* ---- admin panel: local challenge simulation only ---- */
+
+/* ---- admin panel base builder ---- */
 function originalAdminView(){
   if(!adminUnlocked) return '<div class="card"><h2>Admin Panel</h2><p class="empty">Admin PIN से लॉगिन करें।</p><p class="note">इस HTML प्रीव्यू का डिफ़ॉल्ट Admin PIN: <strong>246810</strong></p><button class="btn" data-act="admin-login">Admin Login</button></div>';
   var users=Object.keys(db.users).map(function(k){return db.users[k];}), requests=[];
   users.forEach(function(u){(u.requests||[]).forEach(function(r){requests.push({user:u,request:r});});});
   requests.sort(function(a,b){return (b.request.createdAt||0)-(a.request.createdAt||0);});
   var pending=requests.filter(function(x){return x.request.status==="लंबित";}).length;
+  var blockedCount=users.filter(function(u){return !!u.blocked;}).length;
   var totalCommission=users.reduce(function(sum,user){return sum+referralCommission(user);},0);
   var totalDeposits=0,totalWithdrawals=0; users.forEach(function(usr){(usr.requests||[]).forEach(function(r){if(String(r.status||'').indexOf('स्वीकृत')===0){if(r.type==='deposit')totalDeposits+=Number(r.amount||0);if(r.type==='withdraw')totalWithdrawals+=Number(r.amount||0);}});});
 
-  var html='<div class="sh-h"><div><h2>Admin Dashboard</h2><span class="hint">स्थानीय प्रीव्यू डेटा · सर्वर कनेक्शन लंबित</span></div><button class="btn sm ghost" data-act="admin-logout">लॉक</button></div>'+
+  var html='<div class="sh-h"><div><h2>Admin Dashboard</h2><span class="hint">लाइव सर्वर सिंक सक्रिय</span></div><button class="btn sm ghost" data-act="admin-logout">लॉक</button></div>'+
     '<div class="admin-stat"><div class="card"><span class="hint">कुल यूज़र</span><br><strong>'+users.length+'</strong></div><div class="card"><span class="hint">लंबित अनुरोध</span><br><strong>'+pending+'</strong></div></div>'+
-    '<div class="admin-stat"><div class="card"><span class="hint">कुल रेफ़रल राशि</span><br><strong>'+inr(totalCommission)+'</strong></div></div>'+
+    '<div class="admin-stat"><div class="card"><span class="hint">कुल रेफ़रल राशि</span><br><strong>'+inr(totalCommission)+'</strong></div><div class="card"><span class="hint">ब्लॉक यूज़र</span><br><strong style="color:var(--down)">'+blockedCount+'</strong></div></div>'+
     '<div class="admin-stat"><div class="card"><span class="hint">कुल Approved Deposit</span><br><strong>'+inr(totalDeposits)+'</strong></div><div class="card"><span class="hint">कुल Approved Withdrawal</span><br><strong>'+inr(totalWithdrawals)+'</strong></div></div>'+
-    '<div class="card"><h2>फीचर कंट्रोल</h2><div class="row"><div class="l"><strong>यूज़र ट्रांसफर</strong><span>मोबाइल नंबर से दूसरे यूज़र को प्रीव्यू बैलेंस भेजना</span></div><button class="btn sm" data-act="toggle-transfer">'+(db.settings.transferEnabled===false?'बंद है · चालू करें':'चालू है · बंद करें')+'</button></div><div class="row"><div class="l"><strong>Referral सुविधा</strong><span>रेफ़रल पेज और नए रेफ़रल कोड का उपयोग</span></div><button class="btn sm" data-act="toggle-referral">'+(db.settings.referralEnabled===false?'बंद है · चालू करें':'चालू है · बंद करें')+'</button></div></div>'+
-    '<div class="card"><h2>Deposit / Withdrawal Requests</h2><button class="btn sm" data-act="export-requests">पूरी Withdrawal / Deposit लिस्ट डाउनलोड करें (CSV)</button><p class="note">एडमिन रिकॉर्ड में पूरा बैंक खाता नंबर दिखेगा। CSV फ़ाइल में भी सभी अनुरोधों का विवरण रहेगा।</p>'; 
+    '<div class="card"><h2>फीचर कंट्रोल</h2><div class="row"><div class="l"><strong>यूज़र ट्रांसफर</strong><span>मोबाइल नंबर से दूसरे यूज़र को बैलेंस भेजना</span></div><button class="btn sm" data-act="toggle-transfer">'+(db.settings.transferEnabled===false?'बंद है · चालू करें':'चालू है · बंद करें')+'</button></div><div class="row"><div class="l"><strong>Referral सुविधा</strong><span>रेफ़रल पेज और नए रेफ़रल कोड का उपयोग</span></div><button class="btn sm" data-act="toggle-referral">'+(db.settings.referralEnabled===false?'बंद है · चालू करें':'चालू है · बंद करें')+'</button></div></div>'+
+    '<div class="card"><h2>Deposit / Withdrawal Requests</h2></div>';
 
-  if(!requests.length) html+='<p class="empty">अभी कोई अनुरोध नहीं है।</p>';
-  requests.forEach(function(x){
-    var r=x.request,u=x.user,isPending=r.status==="लंबित";
-    html+='<div class="row"><div class="l"><strong>'+(r.type==="deposit"?"Deposit Request":"Withdrawal Request")+'</strong><span>यूज़र: '+u.phone+' · '+(r.date||'')+'</span><span>स्थिति: '+r.status+'</span>'+(r.type==="withdraw"&&r.bank?'<span>खाताधारक: '+safeText(r.bank.name)+'</span><span>बैंक: '+safeText(r.bank.bankName)+' · IFSC: '+safeText(r.bank.ifsc)+'</span><span>खाता: '+safeText(r.bank.account)+' · UPI: '+safeText(r.bank.upi||"—")+'</span>':'')+'</div><div style="text-align:right"><strong class="num">'+inr(r.amount)+'</strong>';
-    if(isPending && r.type==="deposit" && !r.paymentInfoSent) html+='<form class="admin-payment-form form" data-user="'+u.phone+'" data-request="'+r.id+'" style="margin-top:10px"><label class="f">Payment QR / फोटो अपलोड करें<input type="file" name="paymentPhoto" accept="image/*" required></label><label class="f">UPI ID<input name="paymentUpi" required placeholder="name@upi"></label><button class="btn sm" type="submit">यूज़र को भेजें</button><p class="note">भेजने पर यूज़र का 10 मिनट का टाइमर बंद होगा और QR/UPI दिखेगा।</p></form>';
-    if(isPending) html+='<div class="admin-actions"><button data-act="request-approve" data-user="'+u.phone+'" data-request="'+r.id+'">Approve</button><button class="reject" data-act="request-reject" data-user="'+u.phone+'" data-request="'+r.id+'">Reject</button></div>';
-    if(r.type==="deposit" && r.paymentInfoSent) html+='<div class="note">भुगतान जानकारी भेजी गई: '+safeText(r.paymentUpi||'')+'</div>';
-    html+='</div></div>';
-  });
-  html+='</div><div class="card"><h2>ऐप कंटेंट और लिंक सेटिंग</h2><p class="note">यहाँ सपोर्ट, लिंक और होम पेज बैनर का टाइटल/टेक्स्ट/फोटो सेट करें। केवल भरोसेमंद और सही लिंक डालें।</p><form id="settingsForm" class="form">'+
+  html+='<div class="card"><h2>ऐप कंटेंट और लिंक सेटिंग</h2><p class="note">यहाँ सपोर्ट, लिंक और होम पेज बैनर का टाइटल/टेक्स्ट/फोटो सेट करें। केवल भरोसेमंद और सही लिंक डालें।</p><form id="settingsForm" class="form">'+
     '<label class="f">हेल्प सपोर्ट नंबर<input name="support" value="'+safeText(CONFIG.support)+'" placeholder="जैसे 9876543210"></label>'+
     '<label class="f">ऑफिशियल चैनल का टाइटल<input name="channelTitle" value="'+safeText(CONFIG.channelTitle)+'"></label><label class="f">ऑफिशियल चैनल लिंक<input name="channel" type="url" value="'+safeText(CONFIG.channel)+'" placeholder="https://..."></label>'+
     '<label class="f">Deposit लिंक का टाइटल<input name="depositTitle" value="'+safeText(CONFIG.depositTitle)+'"></label><label class="f">Deposit लिंक URL<input name="depositUrl" type="url" value="'+safeText(CONFIG.depositUrl)+'" placeholder="https://..."></label>'+
     '<label class="f">Withdrawal लिंक का टाइटल<input name="withdrawTitle" value="'+safeText(CONFIG.withdrawTitle)+'"></label><label class="f">Withdrawal लिंक URL<input name="withdrawUrl" type="url" value="'+safeText(CONFIG.withdrawUrl)+'" placeholder="https://..."></label>'+
-    '<h2>Home Page Advertisement / Banner</h2><label class="f">Ad का टाइटल<input name="adTitle" value="'+safeText(CONFIG.adTitle)+'" placeholder="जैसे आज का ऑफर"></label><label class="f">Ad में लिखने वाला टेक्स्ट<textarea name="adText" rows="3" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)">'+safeText(CONFIG.adText)+'</textarea></label><label class="f">फोटो अपलोड करें<input name="adPhoto" type="file" accept="image/*"><span class="hint">या नीचे फोटो URL डालें</span></label><label class="f">फोटो URL<input name="adImage" type="url" value="'+safeText(CONFIG.adImage)+'" placeholder="https://.../photo.jpg"></label><label class="f">Ad पर क्लिक करने का लिंक (वैकल्पिक)<input name="adUrl" type="url" value="'+safeText(CONFIG.adUrl)+'" placeholder="https://..."></label><button class="btn" type="submit">सेटिंग सेव करें</button></form></div>';
-  html+='</div><div class="card"><h2>यूज़र अकाउंट्स</h2><label class="f">मोबाइल नंबर / User ID से खोजें<input id="adminUserSearch" inputmode="numeric" placeholder="यूज़र का 10 अंकों का नंबर लिखें"></label><p class="note">यूज़र मिलने पर उसी कार्ड से बैंक विवरण, पासवर्ड रीसेट और अन्य अकाउंट कार्रवाई करें। PIN यूज़र का निजी सुरक्षा PIN है; उसे एडमिन भी देख नहीं सकता।</p>';
+    '<h2>Home Page Advertisement / Banner</h2><label class="f">Ad का टाइटल<input name="adTitle" value="'+safeText(CONFIG.adTitle)+'" placeholder="जैसे आज का ऑफर"></label><label class="f">Ad में लिखने वाला टेक्स्ट<textarea name="adText" rows="3" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)">'+safeText(CONFIG.adText)+'</textarea></label><label class="f">फोटो अपलोड करें<input name="adPhoto" type="file" accept="image/*"><span class="hint">या नीचे फोटो URL डालें</span></label><label class="f">फोटो URL<input name="adImage" type="url" value="'+safeText(CONFIG.adImage)+'" placeholder="https://.../photo.jpg"></label><label class="f">Ad पर क्लिक करने का लिंक (वैकल्पिक)<input name="adUrl" type="url" value="'+safeText(CONFIG.adUrl)+'" placeholder="https://..."></label><button class="btn" type="submit">सेटिंग सेव करें</button></form>'+
+    '<div class="reset-box"><div><strong>ऐप / Ads डेटा रीसेट</strong><div class="hint">सभी सपोर्ट नंबर, लिंक और होम बैनर साफ़ होंगे।</div></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="settings">ऐप / Ads Reset</button></div></div>';
+
+  html+='<div class="card"><h2>यूज़र अकाउंट्स</h2><label class="f">मोबाइल नंबर / User ID से खोजें<input id="adminUserSearch" inputmode="numeric" placeholder="यूज़र का 10 अंकों का नंबर लिखें"></label><p class="note">यूज़र को ब्लॉक करने पर वह लॉगिन या ऐप का उपयोग नहीं कर पाएगा।</p>';
+  if(!users.length) html+='<p class="empty" style="margin-top:10px">अभी कोई यूज़र रजिस्टर नहीं है।</p>';
   users.forEach(function(u){
-    html+='<div class="row admin-user-card" data-phone="'+u.phone+'"><div class="l"><strong>+91 '+u.phone+'</strong><span>रेफ़र कोड: '+u.code+'</span><span>बैंक: '+(u.bank?safeText(u.bank.bankName)+' · '+masked(u.bank.account):'सेट नहीं है')+'</span><span>Locked: '+inr(lockedOf(u))+' · ट्रेड के लिए उपलब्ध: '+inr(availableOf(u))+'</span></div><div style="text-align:right"><strong class="num">'+inr(u.balance)+'</strong><div class="admin-actions"><button data-act="view-user-transactions" data-user="'+u.phone+'">Transactions देखें</button><button data-act="admin-adjust" data-user="'+u.phone+'">बैलेंस बदलें</button><button data-act="admin-lock" data-user="'+u.phone+'">Amount Lock</button><button data-act="admin-release" data-user="'+u.phone+'">Trade Lock Release</button><button data-act="admin-deposit-release" data-user="'+u.phone+'">जमा मूल राशि Release करें</button><button data-act="admin-bank" data-user="'+u.phone+'">बैंक बदलें</button><button data-act="admin-pin-reset" data-user="'+u.phone+'">PIN रीसेट</button><button class="reject" data-act="admin-password" data-user="'+u.phone+'">पासवर्ड रीसेट</button></div></div></div>';
+    var isBlocked = !!u.blocked;
+    html+='<div class="row admin-user-card" data-phone="'+u.phone+'"><div class="l"><strong>+91 '+u.phone+'</strong>'+(isBlocked?'<span class="blocked-badge">BLOCKED</span>':'')+'<span>रेफ़र कोड: '+u.code+'</span><span>बैंक: '+(u.bank?safeText(u.bank.bankName)+' · '+masked(u.bank.account):'सेट नहीं है')+'</span><span>Deposit Hold: '+inr(depositHoldOf(u))+' · Locked: '+inr(lockedOf(u))+'</span></div><div style="text-align:right"><strong class="num">'+inr(u.balance)+'</strong><div class="admin-actions">'+
+      '<button class="'+(isBlocked?'':'blocked-btn')+'" data-act="admin-toggle-block" data-user="'+u.phone+'">'+(isBlocked?'Unblock User':'Block User')+'</button>'+
+      '<button data-act="view-user-transactions" data-user="'+u.phone+'">Transactions देखें</button>'+
+      '<button data-act="admin-adjust" data-user="'+u.phone+'">बैलेंस बदलें</button>'+
+      '<button data-act="admin-lock" data-user="'+u.phone+'">Amount Lock</button>'+
+      '<button data-act="admin-release" data-user="'+u.phone+'">Trade Lock Release</button>'+
+      '<button data-act="admin-deposit-release" data-user="'+u.phone+'">जमा मूल राशि Release करें</button>'+
+      '<button data-act="admin-bank" data-user="'+u.phone+'">बैंक बदलें</button>'+
+      '<button data-act="admin-pin-reset" data-user="'+u.phone+'">PIN रीसेट</button>'+
+      '<button class="reject" data-act="admin-password" data-user="'+u.phone+'">पासवर्ड रीसेट</button>'+
+    '</div></div></div>';
   });
-  html+='</div>'+(adminTxPhone?adminUserTransactionView(adminTxPhone):'')+'<div class="card"><h2>Referral Details</h2><div class="chips">'+COMMISSION_RATES.map(function(rate,i){return '<span class="chip">Level '+(i+1)+' · '+rate+'%</span>';}).join('')+'</div>';
+  html+='<div class="reset-box"><div><strong>सभी यूज़र रीसेट करें</strong><div class="hint">सभी यूज़र खाते, उनके डिपॉज़िट, निकासी, कमीशन और कमाई डेटा हट जाएंगे।</div></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="users">Users Reset</button></div></div>';
+
+  html+=(adminTxPhone?adminUserTransactionView(adminTxPhone):'');
+
+  html+='<div class="card"><h2>Referral Details</h2><div class="chips">'+COMMISSION_RATES.map(function(rate,i){return '<span class="chip">Level '+(i+1)+' · '+rate+'%</span>';}).join('')+'</div>';
   users.forEach(function(u){
     var levels=referralLevels(u), commission=referralCommission(u);
     html+='<div class="row" style="align-items:flex-start"><div class="l"><strong>+91 '+u.phone+'</strong><span>कोड: '+u.code+' · रेफ़र किया</span><span>Level 1: '+levels[0].length+' · Level 2: '+levels[1].length+' · Level 3: '+levels[2].length+'</span></div><div style="text-align:right"><strong class="num">'+inr(commission)+'</strong><span class="hint" style="display:block">commission</span></div></div>';
   });
   if(!users.length) html+='<p class="empty">अभी कोई referral record नहीं है।</p>';
-  html+='</div><p class="note">Referral commission की गणना दर्ज किए गए स्वीकृत निकासी अनुरोधों के आधार पर दिखाई जाती है। वास्तविक भुगतान के लिए सर्वर-साइड सत्यापन और भुगतान व्यवस्था आवश्यक है।</p>';
+  html+='<div class="reset-box"><div><strong>कमीशन डेटा रीसेट करें</strong><div class="hint">सभी यूज़र्स का रेफ़रल बोनस बैलेंस, पॉइंट्स और लेजर इतिहास 0 हो जाएगा।</div></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="commission">कमीशन Reset</button></div></div>';
   return html;
 }
+
 function findRequest(phone,id){
   var u=db.users[phone];if(!u||!u.requests)return null;
   for(var i=0;i<u.requests.length;i++)if(String(u.requests[i].id)===String(id))return {user:u,request:u.requests[i]};
@@ -623,7 +674,9 @@ function settleExpired(){
   settle(u, p);
 }
 function drawSheet(){
-  var a = byId(sheet.aid), u = me(), act = u.active, mine = act && act.aid===a.id, other = act && !mine;
+  var a = byId(sheet.aid), u = me();
+  if (!u) { closeSheet(); render(); return; }
+  var act = u.active, mine = act && act.aid===a.id, other = act && !mine;
   var inner = '<p class="note">वास्तविक बाजार रिटर्न।</p><div class="sh-h"><div><h3>'+a.name+'</h3><div class="live num" id="shPrice">'+price(a.p)+'</div></div><button class="x" data-act="close" aria-label="बंद करें">×</button></div>' +
     '<div class="chip" style="display:inline-block">Live Trading</div>' +
     '<svg class="spark" id="shSpark" viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"></svg>';
@@ -725,6 +778,120 @@ function openAccountForm(kind, targetPhone){
   veil.addEventListener("click",function(e){if(e.target===veil)veil.remove();});
 }
 
+/* ---- Admin Section-wise Reset Handler with Linked Data Cleanup ---- */
+function performAdminReset(scope){
+  var labels = {
+    all: "डैशबोर्ड (All Reset - पूरा सिस्टम)",
+    deposit: "Deposit (और इससे जुड़ा Hold / Balance / Deposit Bonus)",
+    withdrawal: "Withdrawal (सभी निकासी अनुरोध)",
+    signal: "सिग्नल (Signal सेटिंग)",
+    settings: "ऐप / Ads (सभी लिंक और बैनर)",
+    users: "यूज़र (सभी यूज़र खाते व उनका जुड़ा डेटा)",
+    commission: "कमीशन (सभी रेफ़रल बोनस व पॉइंट्स)",
+    earnings: "कमाई (सभी ट्रेडिंग इतिहास व P/L)"
+  };
+  var msg = "क्या आप वाकई [" + (labels[scope] || scope) + "] को रीसेट करना चाहते हैं? इससे जुड़ा हुआ डेटा भी हट जाएगा और इसे वापस नहीं लाया जा सकेगा।";
+  if (!window.confirm(msg)) return;
+
+  if (scope === "all") {
+    db.users = {};
+    db.session = null;
+    db.settings = { transferEnabled: true, referralEnabled: true };
+    CONFIG = Object.assign({}, DEFAULT_CONFIG);
+    adminUnlocked = false;
+    adminSelectedReq = null;
+    adminTxPhone = null;
+    location.hash = "";
+    save();
+    render();
+    showAppMessage("पूरा सिस्टम (All Reset) सफलतापूर्वक रीसेट हो गया है।", { title: "All Reset पूरा हुआ", type: "success" });
+    return;
+  }
+
+  if (scope === "deposit") {
+    Object.keys(db.users).forEach(function(k){
+      var u = db.users[k];
+      // Approved deposits की कुल राशि निकालें जो balance में जुड़ी थी
+      var approvedDepSum = 0;
+      (u.requests || []).forEach(function(r){
+        if (r.type === "deposit" && String(r.status || "").indexOf("स्वीकृत") === 0) {
+          approvedDepSum += Number(r.amount || 0);
+        }
+      });
+      // Deposit requests हटाएँ
+      u.requests = (u.requests || []).filter(function(r){ return r.type !== "deposit"; });
+      // Linked deposit hold और balance से जुड़ी जमा राशि साफ करें
+      u.depositHoldAmount = 0;
+      u.balance = Math.max(0, Math.round((Number(u.balance || 0) - approvedDepSum) * 100) / 100);
+      // Deposit se जुड़ा referral bonus flag aur ledger भी reset करें
+      delete u.referralBonusPaidAt;
+      var refBonusTotal = (u.referralLedger || []).reduce(function(s, x){ return s + Number(x.amount || 0); }, 0);
+      if (refBonusTotal > 0) {
+        u.balance = Math.max(0, Math.round((u.balance - refBonusTotal) * 100) / 100);
+        u.points = Math.max(0, Math.round((Number(u.points || 0) - refBonusTotal) * 100) / 100);
+      }
+      u.referralLedger = [];
+    });
+    adminSelectedReq = null;
+  }
+  else if (scope === "withdrawal") {
+    Object.keys(db.users).forEach(function(k){
+      var u = db.users[k];
+      u.requests = (u.requests || []).filter(function(r){ return r.type !== "withdraw"; });
+    });
+    adminSelectedReq = null;
+  }
+  else if (scope === "signal") {
+    db.settings.signalAsset = "";
+  }
+  else if (scope === "settings") {
+    CONFIG = Object.assign({}, DEFAULT_CONFIG);
+    Object.keys(DEFAULT_CONFIG).forEach(function(k){
+      db.settings[k] = DEFAULT_CONFIG[k];
+    });
+  }
+  else if (scope === "users") {
+    db.users = {};
+    db.session = null;
+    adminUnlocked = false;
+    adminSelectedReq = null;
+    adminTxPhone = null;
+    location.hash = "";
+    save();
+    render();
+    showAppMessage("सभी यूज़र और उनसे जुड़ा सारा डेटा रीसेट हो गया है।", { title: "Users Reset पूरा हुआ", type: "success" });
+    return;
+  }
+  else if (scope === "commission") {
+    Object.keys(db.users).forEach(function(k){
+      var u = db.users[k];
+      var refBonusTotal = (u.referralLedger || []).reduce(function(s, x){ return s + Number(x.amount || 0); }, 0);
+      if (refBonusTotal > 0) {
+        u.balance = Math.max(0, Math.round((Number(u.balance || 0) - refBonusTotal) * 100) / 100);
+      }
+      u.points = 0;
+      u.referralLedger = [];
+      delete u.referralBonusPaidAt;
+    });
+  }
+  else if (scope === "earnings") {
+    Object.keys(db.users).forEach(function(k){
+      var u = db.users[k];
+      var netPnl = (u.trades || []).reduce(function(s, t){ return s + Number(t.pnl || 0); }, 0);
+      if (netPnl !== 0) {
+        u.balance = Math.max(0, Math.round((Number(u.balance || 0) - netPnl) * 100) / 100);
+      }
+      u.trades = [];
+      u.active = null;
+      delete u.lastDay;
+    });
+  }
+
+  save();
+  render();
+  showAppMessage("चयनित सेक्शन और उससे जुड़ा डेटा रीसेट हो गया है।", { title: "रीसेट सफल", type: "success" });
+}
+
 /* ---- events ---- */
 document.addEventListener("input",function(e){if(e.target.id==="adminUserSearch"){var q=e.target.value.replace(/\D/g,"");document.querySelectorAll(".admin-user-card").forEach(function(card){card.style.display=(!q||card.getAttribute("data-phone").indexOf(q)!==-1)?"flex":"none";});}});
 document.addEventListener("click", function(e){
@@ -760,16 +927,31 @@ document.addEventListener("click", function(e){
     try { navigator.clipboard.writeText(v).then(done, function(){ b.textContent = "कोड को दबाकर कॉपी करें"; }); }
     catch(x){ b.textContent = "कोड को दबाकर कॉपी करें"; }
   }
-  else if (act==="reset"){
-    var n = document.getElementById("resetNote");
-    if (b.getAttribute("data-ok")!=="1"){ b.setAttribute("data-ok","1"); b.textContent = "हाँ, रीसेट करें"; n.textContent = "पक्का रीसेट करना है? दोबारा बटन दबाएँ।"; return; }
-    if (u.active){ n.textContent = "चल रही ट्रेड पूरी होने के बाद रीसेट करें."; b.removeAttribute("data-ok"); b.textContent = "रीसेट करें"; return; }
-    u.balance = START_BALANCE; u.trades = []; save(); render();
-  }
   else if (act==="pin-set"){ openAccountForm("pin"); }
   else if (act==="bank-save"){ if(!u.securityPin){openAccountForm("pin");return;} openAccountForm("bank"); }
   else if (act==="password-change"){ openAccountForm("password"); }
   else if (act==="admin-login"){ openAdminDialog(); }
+  else if (act==="admin-reset"){
+    if(!adminUnlocked) return;
+    performAdminReset(b.getAttribute("data-scope"));
+  }
+  else if (act==="admin-toggle-block"){
+    if(!adminUnlocked) return;
+    var targetUser = db.users[b.getAttribute("data-user")];
+    if(!targetUser) return;
+    var nextBlock = !targetUser.blocked;
+    var confirmMsg = nextBlock
+      ? ("क्या आप वाकई +91 " + targetUser.phone + " को ब्लॉक करना चाहते हैं? ब्लॉक होने पर यूज़र लॉगिन या उपयोग नहीं कर पाएगा।")
+      : ("क्या आप +91 " + targetUser.phone + " को अनब्लॉक करना चाहते हैं?");
+    if(!window.confirm(confirmMsg)) return;
+    targetUser.blocked = nextBlock;
+    if (nextBlock && db.session === targetUser.phone) {
+      db.session = null;
+    }
+    save();
+    render();
+    showAppMessage(nextBlock ? "यूज़र को ब्लॉक कर दिया गया है।" : "यूज़र को अनब्लॉक कर दिया गया है।", { type: "success" });
+  }
   else if (act==="admin-req-open"){
     if(!adminUnlocked) return;
     adminSelectedReq = { phone: b.getAttribute("data-user"), id: b.getAttribute("data-request") };
@@ -822,14 +1004,8 @@ document.addEventListener("click", function(e){
     if(act==="request-approve"){
       if(found.request.type==="deposit"){
         found.user.balance=Math.round((Number(found.user.balance || 0)+Number(found.request.amount || 0))*100)/100;
-
-        // केवल जमा की मूल राशि लॉक होगी।
         found.user.depositHoldAmount=Math.round((depositHoldOf(found.user)+Number(found.request.amount || 0))*100)/100;
-
-        // पहले approved deposit पर referral bonus सीधे referrer के wallet में।
-        // Bonus को depositHoldAmount में नहीं जोड़ा जाता, इसलिए यह withdrawable है।
         awardReferralBonuses(found.user, found.request);
-
         found.request.status="स्वीकृत · Deposit Locked";
       }
       else {
@@ -932,6 +1108,7 @@ document.addEventListener("submit", function(e){
     if(!/^[6-9]\d{9}$/.test(to)){er.textContent="सही 10 अंकों का मोबाइल नंबर डालें।";return;}
     if(to===sender.phone){er.textContent="अपने ही नंबर पर ट्रांसफर नहीं कर सकते।";return;}
     if(!recipient){er.textContent="इस नंबर की User ID नहीं मिली।";return;}
+    if(recipient.blocked){er.textContent="यह User ID ब्लॉक है, इस पर ट्रांसफर नहीं हो सकता।";return;}
     if(!Number.isFinite(amount)||amount<=0){er.textContent="सही राशि दर्ज करें।";return;}
     if(amount>withdrawableOf(sender)){er.textContent="इतना ट्रांसफर योग्य बैलेंस नहीं है। जमा की लॉक मूल राशि ट्रांसफर नहीं हो सकती।";return;}
     if(!consumeTransferApproval(sender,to,amount)){requestTransferPin(e.target,sender,to,amount);return;}
@@ -970,12 +1147,16 @@ function adminView(){
       out = header ? header.outerHTML : '',
       cards = Array.from(root.querySelectorAll('.card'));
 
+  // 1. डैशबोर्ड (All Reset option ke saath)
   if (adminSection === 'dashboard') {
     root.querySelectorAll('.admin-stat').forEach(function(n) { out += n.outerHTML; });
-    out += '<div class="card"><h2>एडमिन कंट्रोल</h2><p>नीचे के छोटे मेनू बटन से सेक्शन खोलें।</p></div>';
+    out += '<div class="card"><h2>एडमिन कंट्रोल</h2><p>नीचे के मेनू बटन से अलग-अलग सेक्शन खोलें।</p>' +
+      '<div class="reset-box"><div><strong>पूरा सिस्टम रीसेट (All Reset)</strong><div class="hint">एक क्लिक में सभी यूज़र, रिक्वेस्ट, कमीशन, कमाई, सिग्नल और Ads साफ़ हो जाएंगे।</div></div>' +
+      '<button type="button" class="btn sm danger" data-act="admin-reset" data-scope="all">All Reset</button></div></div>';
+    return out;
   }
 
-  // Deposit aur Withdrawal ke liye Master-Detail View
+  // 2. Deposit और 3. Withdrawal (Master-Detail View + Separate Reset)
   if (adminSection === 'deposit' || adminSection === 'withdraw') {
     var isDep = adminSection === 'deposit';
     var users = Object.keys(db.users).map(function(k) { return db.users[k]; });
@@ -989,7 +1170,6 @@ function adminView(){
     });
     allReqs.sort(function(a, b) { return (b.request.createdAt || 0) - (a.request.createdAt || 0); });
 
-    // AGAR KOI NUMBER / REQUEST SELECT KI HAI TO DETAIL VIEW DIKHAYEIN
     if (adminSelectedReq) {
       var found = findRequest(adminSelectedReq.phone, adminSelectedReq.id);
       if (!found) {
@@ -1006,7 +1186,6 @@ function adminView(){
           '<div class="row"><div class="l">स्थिति (Status)</div><strong style="color:var(--saffron)">' + safeText(r.status) + '</strong></div>' +
         '</div>';
 
-        // Withdrawal Bank Details
         if (!isDep && r.bank) {
           out += '<div class="bank-summary" style="margin-top:12px">' +
             '<strong>' + safeText(r.bank.name) + '</strong>' +
@@ -1017,7 +1196,6 @@ function adminView(){
           '</div>';
         }
 
-        // Deposit QR & UPI Bhejne ka Form
         if (isDep) {
           if (isPending && !r.paymentInfoSent) {
             out += '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">' +
@@ -1036,7 +1214,6 @@ function adminView(){
             '</div>';
           }
 
-          // User dwara bheja gaya Payment Proof (UTR + Screenshot)
           out += '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><h3>User Payment Proof</h3>';
           if (r.proofPhoto) {
             out += '<p>UTR / Transaction ID: <strong>' + safeText(r.utr || '') + '</strong></p>' +
@@ -1048,7 +1225,6 @@ function adminView(){
           out += '</div>';
         }
 
-        // Approve / Reject Buttons
         if (isPending) {
           out += '<div class="admin-actions" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">' +
             '<button data-act="request-approve" data-user="' + safeText(u.phone) + '" data-request="' + safeText(r.id) + '">✓ Approve करें</button>' +
@@ -1061,7 +1237,6 @@ function adminView(){
       }
     }
 
-    // AGAR KOI REQUEST SELECT NAHI HAI TO SIRF NUMBER KI LIST DIKHAYEIN
     out += '<div class="card"><h2>' + (isDep ? 'Deposit Requests' : 'Withdrawal Requests') + '</h2>';
     if (isDep) {
       out += '<button class="btn sm ghost" style="margin-bottom:10px" data-act="export-requests">CSV लिस्ट डाउनलोड करें</button>';
@@ -1090,11 +1265,21 @@ function adminView(){
       });
       out += '</div>';
     }
+    out += '<div class="reset-box"><div><strong>' + (isDep ? 'Deposit डेटा रीसेट करें' : 'Withdrawal डेटा रीसेट करें') + '</strong>' +
+      '<div class="hint">' + (isDep ? 'सभी Deposit रिकॉर्ड, Hold राशि और उनसे जुड़ा बोनस साफ़ होगा।' : 'सभी Withdrawal रिकॉर्ड साफ़ हो जाएंगे।') + '</div></div>' +
+      '<button type="button" class="btn sm danger" data-act="admin-reset" data-scope="' + (isDep ? 'deposit' : 'withdrawal') + '">' + (isDep ? 'Deposit Reset' : 'Withdrawal Reset') + '</button></div>';
     out += '</div>';
     return out;
   }
 
-  // Baaki tabs (settings, users, referral, signal, earnings)
+  // 4. सिग्नल (Signal Reset ke saath)
+  if (adminSection === 'signal') {
+    out += '<div class="card"><h2>डेमो सिग्नल सेटिंग</h2><p class="note">यह एडमिन-नियंत्रित सिमुलेशन है। नई ट्रेड शुरू होते समय नियम लॉक होता है।</p><form id="signalForm" class="form"><label class="f">4% डेमो लाभ वाला एसेट<select name="asset"><option value="">कोई सिग्नल नहीं · सभी पर 0%</option>' + ASSETS.map(function(a) { return '<option value="' + a.id + '" ' + (db.settings.signalAsset === a.id ? 'selected' : '') + '>' + a.sym + ' · ' + a.name + '</option>'; }).join('') + '</select></label><p>चुने एसेट पर 4%, बाकी पर 0% लाभ। 0% में मूल ट्रेड राशि वापस मिलेगी।</p><button class="btn sm">सिग्नल सेव करें</button></form>' +
+      '<div class="reset-box"><div><strong>सिग्नल रीसेट करें</strong><div class="hint">चयनित सिग्नल हट जाएगा और सभी एसेट्स पर 0% सेट हो जाएगा।</div></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="signal">सिग्नल Reset</button></div></div>';
+    return out;
+  }
+
+  // 5. ऐप / Ads, 6. यूज़र, 7. कमीशन (Ye cards originalAdminView me reset box ke saath bane hain)
   var titles = { settings: 'ऐप कंटेंट और लिंक सेटिंग', users: 'यूज़र अकाउंट्स', referral: 'Referral Details' };
   if (titles[adminSection]) {
     var card = cards.find(function(c) { var h = c.querySelector('h2'); return h && h.textContent === titles[adminSection]; });
@@ -1104,8 +1289,10 @@ function adminView(){
       if (f) out += f.outerHTML;
       if (adminTxPhone) out += adminUserTransactionView(adminTxPhone);
     }
+    return out;
   }
-  if (adminSection === 'signal') out += '<div class="card"><h2>डेमो सिग्नल सेटिंग</h2><p class="note">यह एडमिन-नियंत्रित सिमुलेशन है, वास्तविक बाजार रिटर्न नहीं। नई ट्रेड शुरू होते समय नियम लॉक होता है; चलती ट्रेड नहीं बदलेगी।</p><form id="signalForm" class="form"><label class="f">4% डेमो लाभ वाला एसेट<select name="asset"><option value="">कोई सिग्नल नहीं · सभी पर 0%</option>' + ASSETS.map(function(a) { return '<option value="' + a.id + '" ' + (db.settings.signalAsset === a.id ? 'selected' : '') + '>' + a.sym + ' · ' + a.name + '</option>'; }).join('') + '</select></label><p>चुने एसेट पर 4%, बाकी पर 0% लाभ। 0% में मूल ट्रेड राशि वापस मिलेगी।</p><button class="btn sm">सिग्नल सेव करें</button></form></div>';
+
+  // 8. कमाई (Earnings Reset ke saath)
   if (adminSection === 'earnings') {
     var net = 0;
     out += '<div class="card"><h2>यूज़र ट्रेडिंग नेट P/L</h2>';
@@ -1114,8 +1301,11 @@ function adminView(){
       net += p;
       out += '<div class="row"><span>' + safeText(k) + '</span><strong>' + inr(p) + '</strong></div>';
     });
-    out += '<h3>कुल: ' + inr(net) + '</h3><p class="note">यह ऐप मालिक का लाभ नहीं है। Deposit, Withdrawal और Referral अलग हैं।</p></div>';
+    out += '<h3>कुल: ' + inr(net) + '</h3><p class="note">यह यूज़र्स के ट्रेडिंग P/L का कुल योग है।</p>' +
+      '<div class="reset-box"><div><strong>कमाई (Trading P/L) रीसेट करें</strong><div class="hint">सभी यूज़र्स का ट्रेड इतिहास और उससे जुड़ा प्रॉफिट/लॉस बैलेंस रीसेट होगा।</div></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="earnings">कमाई Reset</button></div></div>';
+    return out;
   }
+
   return out;
 }
 
@@ -1133,7 +1323,7 @@ function depositPage(u){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act="admin-section"]');if(b&&adminUnlocked){adminSection=b.dataset.v;adminSelectedReq=null;render();window.scrollTo(0,0);}});
 document.addEventListener('submit',function(e){
- if(e.target.id==='signalForm'){e.preventDefault();if(!adminUnlocked)return;var aid=new FormData(e.target).get('asset');if(aid&&!byId(aid))return;db.settings.signalAsset=aid;save();render();return;}
+ if(e.target.id==='signalForm'){e.preventDefault();if(!adminUnlocked)return;var aid=new FormData(e.target).get('asset');if(aid&&!byId(aid))return;db.settings.signalAsset=aid;save();render();showAppMessage('सिग्नल सेव हो गया।');return;}
  if(e.target.id!=='proofForm')return;e.preventDefault();var form=e.target,u=me(),q=u&&(u.requests||[]).find(function(q){return String(q.id)===form.dataset.request;}),d=new FormData(form),f=d.get('photo'),utr=String(d.get('utr')||'').trim();
  if(!q||q.status!=='लंबित')return;if(!/^[A-Za-z0-9-]{6,64}$/.test(utr)||!f||!f.size||f.size>1000000||!/^image\/(png|jpeg|webp)$/.test(f.type)){showAppMessage('सही UTR और 1 MB तक की JPG/PNG/WebP फोटो चुनें।');return;}
  var reader=new FileReader();reader.onload=function(){var old=[q.utr,q.proofPhoto,q.proofSubmittedAt];q.utr=utr;q.proofPhoto=String(reader.result);q.proofSubmittedAt=Date.now();try{save();render();showAppMessage('प्रमाण जमा हुआ।');}catch(err){q.utr=old[0];q.proofPhoto=old[1];q.proofSubmittedAt=old[2];showAppMessage('स्टोरेज भर गया है। छोटी फोटो चुनें।');}};reader.readAsDataURL(f);
@@ -1189,7 +1379,7 @@ function requestTransferPin(form,sender,to,amount){
 
 function showAppMessage(message,options){
  options=options||{};message=String(message||'');
- var success=options.type==='success'||(!options.type&&/सेव हो|सफल|जमा हुआ|दर्ज हो|रीसेट हो|दिखा दिए/.test(message));
+ var success=options.type==='success'||(!options.type&&/सेव हो|सफल|जमा हुआ|दर्ज हो|रीसेट हो|दिखा दिए|ब्लॉक कर|अनब्लॉक कर/.test(message));
  var prev=document.getElementById('appMessageDialog');if(prev)prev.remove();
  var previous=document.activeElement,d=document.createElement('dialog');d.id='appMessageDialog';d.className='app-message '+(success?'message-success':'message-info');
  var icon=success?'<path d="m7 12 3 3 7-7"/>':'<path d="M12 10v6M12 7h.01"/>';
