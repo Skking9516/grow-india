@@ -8,5 +8,17 @@
   "short_name": "Grow India",
   "start_url": "/",
   "theme_color": "#08764f",
-  "description": "Grow India web trading and wallet platform"
+  "description": "Grow India web trading and wallet platform",
+  "icons": [
+    {
+      "src": "/Gemini_Generated_Image_xjr96txjr96txjr9%20%281%29.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/Gemini_Generated_Image_xjr96txjr96txjr9%20%282%29.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
