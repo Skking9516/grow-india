@@ -261,6 +261,7 @@ main{gap:15px;padding-top:20px}
 /* ---- Edit these two lines to show your real help number and channel link on the Profile tab ---- */
 var DEFAULT_CONFIG = { support: "", channel: "", channelTitle: "ऑफिशियल चैनल", depositTitle: "पैसे जमा करने की जानकारी", depositUrl: "", withdrawTitle: "पैसे निकालने की जानकारी", withdrawUrl: "", adTitle: "", adText: "", adImage: "", adUrl: "" };
 var CONFIG = Object.assign({}, DEFAULT_CONFIG);
+var APK_DOWNLOAD_URL = "https://github.com/Skking9516/grow-india/releases/download/v1.0/Grow.India.apk";
 
 var START_BALANCE = 0, TRADE_SECONDS = 60, POINTS = [100, 50, 30], FIXED_PCT = 4, MIN_STAKE = 1000;
 var COMMISSION_RATES = [10, 5, 3];
@@ -346,28 +347,20 @@ function availableOf(u){ return Math.max(0, Number(u && u.balance || 0) - locked
 function safeText(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function masked(v){ v=String(v||""); return v.length>4 ? "••••"+v.slice(-4) : (v?"••••":"सेट नहीं है"); }
 
-/* ---- Home Screen Shortcut / PWA Install Helper ---- */
-var deferredHomePrompt = null;
-window.addEventListener("beforeinstallprompt", function(e){
-  e.preventDefault();
-  deferredHomePrompt = e;
-});
-function triggerHomeScreenInstall(){
-  if (deferredHomePrompt) {
-    deferredHomePrompt.prompt();
-    deferredHomePrompt.userChoice.then(function(choice){
-      deferredHomePrompt = null;
-      if (choice && choice.outcome === "accepted") {
-        showAppMessage("Grow India आपकी होम स्क्रीन पर ऐड हो रहा है।", { title: "होम स्क्रीन पर ऐड करें", type: "success" });
-      }
-    });
-    return;
+/* ---- Android APK Download Helper ---- */
+function startApkDownload(){
+  try {
+    var link = document.createElement("a");
+    link.href = APK_DOWNLOAD_URL;
+    link.download = "Grow.India.apk";
+    link.target = "_blank";
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } catch(e) {
+    window.open(APK_DOWNLOAD_URL, "_blank", "noopener");
   }
-  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
-  var guide = isIos
-    ? "Safari में नीचे Share (↑) बटन दबाएं और 'Add to Home Screen' चुनें।"
-    : "ब्राउज़र के ऊपर दाएं (⋮) मेनू पर टैप करें और 'Add to Home screen' या 'Install app' चुनें।";
-  showAppMessage(guide, { title: "होम स्क्रीन पर वेब पेज ऐड करें", type: "info" });
 }
 
 /* ---- simulated market ---- */
@@ -596,7 +589,7 @@ function profileView(u){
     '<div class="card kv"><h2>मदद और सपोर्ट</h2>' +
     '<div class="row"><div class="l">हेल्प सपोर्ट नंबर</div><div style="text-align:right">'+sup+'</div></div>' +
     '<div class="row"><div class="l">ऑफ़िशियल चैनल</div><div style="text-align:right;min-width:0">'+ch+'</div></div>' + (CONFIG.depositUrl?'<div class="row"><div class="l">'+safeText(CONFIG.depositTitle)+'</div><a class="link" href="'+safeText(CONFIG.depositUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + (CONFIG.withdrawUrl?'<div class="row"><div class="l">'+safeText(CONFIG.withdrawTitle)+'</div><a class="link" href="'+safeText(CONFIG.withdrawUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + '</div>' +
-    '<button class="btn" data-act="home-shortcut">होम स्क्रीन पर वेब पेज ऐड करें</button>' +
+    '<a class="btn" id="apkDownloadBtn" data-act="apk-download" href="'+APK_DOWNLOAD_URL+'" download="Grow.India.apk" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Android App डाउनलोड करें (APK)</a>' +
     '<button class="btn ghost" data-act="admin-login">Admin Panel खोलें</button>' +
     '<button class="btn ghost" data-act="logout">लॉगआउट</button>' +
     '<p class="note">हमारे प्लेटफॉर्म से जुड़ने के लिए आपका बहुत-बहुत धन्यवाद! ❤️</p>';
@@ -840,19 +833,15 @@ function performAdminReset(scope){
   if (scope === "deposit") {
     Object.keys(db.users).forEach(function(k){
       var u = db.users[k];
-      // Approved deposits की कुल राशि निकालें जो balance में जुड़ी थी
       var approvedDepSum = 0;
       (u.requests || []).forEach(function(r){
         if (r.type === "deposit" && String(r.status || "").indexOf("स्वीकृत") === 0) {
           approvedDepSum += Number(r.amount || 0);
         }
       });
-      // Deposit requests हटाएँ
       u.requests = (u.requests || []).filter(function(r){ return r.type !== "deposit"; });
-      // Linked deposit hold और balance से जुड़ी जमा राशि साफ करें
       u.depositHoldAmount = 0;
       u.balance = Math.max(0, Math.round((Number(u.balance || 0) - approvedDepSum) * 100) / 100);
-      // Deposit se जुड़ा referral bonus flag aur ledger भी reset करें
       delete u.referralBonusPaidAt;
       var refBonusTotal = (u.referralLedger || []).reduce(function(s, x){ return s + Number(x.amount || 0); }, 0);
       if (refBonusTotal > 0) {
@@ -896,7 +885,7 @@ function performAdminReset(scope){
       var u = db.users[k];
       var refBonusTotal = (u.referralLedger || []).reduce(function(s, x){ return s + Number(x.amount || 0); }, 0);
       if (refBonusTotal > 0) {
-        u.balance = Math.max(0, Math.round((Number(u.balance || 0) - refBonusTotal) * 100) / 100);
+        u.balance = Math.max(0, Math.round((u.balance - refBonusTotal) * 100) / 100);
       }
       u.points = 0;
       u.referralLedger = [];
@@ -927,7 +916,8 @@ document.addEventListener("click", function(e){
   var b = e.target.closest("[data-act]"); if (!b) return;
   var act = b.getAttribute("data-act"), v = b.getAttribute("data-v"), u = me();
   if (act==="account-close"){var av=document.getElementById("accountVeil");if(av)av.remove();}
-  else if (act==="home-shortcut"){ triggerHomeScreenInstall(); }
+  else if (act==="apk-download"){ e.preventDefault(); startApkDownload(); }
+  else if (act==="home-shortcut"){ startApkDownload(); }
   else if (act==="mode"){ authMode = v; render(); }
   else if (act==="tab"){ location.hash = v; window.scrollTo(0,0); }
   else if (act==="jump-section"){ var target=document.getElementById(v); if(target) target.scrollIntoView({behavior:"smooth",block:"start"}); }
@@ -1177,7 +1167,6 @@ function adminView(){
       out = header ? header.outerHTML : '',
       cards = Array.from(root.querySelectorAll('.card'));
 
-  // 1. डैशबोर्ड (All Reset option ke saath)
   if (adminSection === 'dashboard') {
     root.querySelectorAll('.admin-stat').forEach(function(n) { out += n.outerHTML; });
     out += '<div class="card"><h2>एडमिन कंट्रोल</h2><p>नीचे के मेनू बटन से अलग-अलग सेक्शन खोलें।</p>' +
@@ -1186,7 +1175,6 @@ function adminView(){
     return out;
   }
 
-  // 2. Deposit और 3. Withdrawal (Master-Detail View + Separate Reset)
   if (adminSection === 'deposit' || adminSection === 'withdraw') {
     var isDep = adminSection === 'deposit';
     var users = Object.keys(db.users).map(function(k) { return db.users[k]; });
@@ -1302,14 +1290,12 @@ function adminView(){
     return out;
   }
 
-  // 4. सिग्नल (Signal Reset ke saath)
   if (adminSection === 'signal') {
     out += '<div class="card"><h2>डेमो सिग्नल सेटिंग</h2><p class="note">यह एडमिन-नियंत्रित सिमुलेशन है। नई ट्रेड शुरू होते समय नियम लॉक होता है।</p><form id="signalForm" class="form"><label class="f">4% डेमो लाभ वाला एसेट<select name="asset"><option value="">कोई सिग्नल नहीं · सभी पर 0%</option>' + ASSETS.map(function(a) { return '<option value="' + a.id + '" ' + (db.settings.signalAsset === a.id ? 'selected' : '') + '>' + a.sym + ' · ' + a.name + '</option>'; }).join('') + '</select></label><p>चुने एसेट पर 4%, बाकी पर 0% लाभ। 0% में मूल ट्रेड राशि वापस मिलेगी।</p><button class="btn sm">सिग्नल सेव करें</button></form>' +
       '<div class="reset-box"><div><strong>सिग्नल रीसेट करें</strong><div class="hint">चयनित सिग्नल हट जाएगा और सभी एसेट्स पर 0% सेट हो जाएगा।</div></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="signal">सिग्नल Reset</button></div></div>';
     return out;
   }
 
-  // 5. ऐप / Ads, 6. यूज़र, 7. कमीशन (Ye cards originalAdminView me reset box ke saath bane hain)
   var titles = { settings: 'ऐप कंटेंट और लिंक सेटिंग', users: 'यूज़र अकाउंट्स', referral: 'Referral Details' };
   if (titles[adminSection]) {
     var card = cards.find(function(c) { var h = c.querySelector('h2'); return h && h.textContent === titles[adminSection]; });
@@ -1322,7 +1308,6 @@ function adminView(){
     return out;
   }
 
-  // 8. कमाई (Earnings Reset ke saath)
   if (adminSection === 'earnings') {
     var net = 0;
     out += '<div class="card"><h2>यूज़र ट्रेडिंग नेट P/L</h2>';
