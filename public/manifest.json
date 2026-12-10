@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Grow India",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Grow India",
+  "start_url": "/",
+  "theme_color": "#08764f",
+  "description": "Grow India web trading and wallet platform"
+}
