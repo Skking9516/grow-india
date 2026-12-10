@@ -201,7 +201,7 @@ main{gap:15px;padding-top:20px}
 var CONFIG = { support: "", channel: "", channelTitle: "ऑफिशियल चैनल", depositTitle: "पैसे जमा करने की जानकारी", depositUrl: "", withdrawTitle: "पैसे निकालने की जानकारी", withdrawUrl: "", adTitle: "", adText: "", adImage: "", adUrl: "" };
 
 var START_BALANCE = 0, TRADE_SECONDS = 60, POINTS = [100, 50, 30], FIXED_PCT = 4, MIN_STAKE = 1000;
-var COMMISSION_RATES = [5, 3, 2];
+var COMMISSION_RATES = [10, 5, 3];
 
 function today(){ return new Date().toDateString(); }
 var KEY = "growindia_demo_v1", memStore = null;
@@ -557,7 +557,7 @@ function originalAdminView(){
   users.forEach(function(u){
     html+='<div class="row admin-user-card" data-phone="'+u.phone+'"><div class="l"><strong>+91 '+u.phone+'</strong><span>रेफ़र कोड: '+u.code+'</span><span>बैंक: '+(u.bank?safeText(u.bank.bankName)+' · '+masked(u.bank.account):'सेट नहीं है')+'</span><span>Locked: '+inr(lockedOf(u))+' · ट्रेड के लिए उपलब्ध: '+inr(availableOf(u))+'</span></div><div style="text-align:right"><strong class="num">'+inr(u.balance)+'</strong><div class="admin-actions"><button data-act="view-user-transactions" data-user="'+u.phone+'">Transactions देखें</button><button data-act="admin-adjust" data-user="'+u.phone+'">बैलेंस बदलें</button><button data-act="admin-lock" data-user="'+u.phone+'">Amount Lock</button><button data-act="admin-release" data-user="'+u.phone+'">Trade Lock Release</button><button data-act="admin-deposit-release" data-user="'+u.phone+'">जमा मूल राशि Release करें</button><button data-act="admin-bank" data-user="'+u.phone+'">बैंक बदलें</button><button data-act="admin-pin-reset" data-user="'+u.phone+'">PIN रीसेट</button><button class="reject" data-act="admin-password" data-user="'+u.phone+'">पासवर्ड रीसेट</button></div></div></div>';
   });
-  html+='</div>'+(adminTxPhone?adminUserTransactionView(adminTxPhone):'')+'<div class="card"><h2>Referral Details</h2><div class="chips"><span class="chip">Level 1 · 5%</span><span class="chip">Level 2 · 3%</span><span class="chip">Level 3 · 2%</span></div>';
+  html+='</div>'+(adminTxPhone?adminUserTransactionView(adminTxPhone):'')+'<div class="card"><h2>Referral Details</h2><div class="chips">'+COMMISSION_RATES.map(function(rate,i){return '<span class="chip">Level '+(i+1)+' · '+rate+'%</span>';}).join('')+'</div>';
   users.forEach(function(u){
     var levels=referralLevels(u), commission=referralCommission(u);
     html+='<div class="row" style="align-items:flex-start"><div class="l"><strong>+91 '+u.phone+'</strong><span>कोड: '+u.code+' · रेफ़र किया</span><span>Level 1: '+levels[0].length+' · Level 2: '+levels[1].length+' · Level 3: '+levels[2].length+'</span></div><div style="text-align:right"><strong class="num">'+inr(commission)+'</strong><span class="hint" style="display:block">commission</span></div></div>';
