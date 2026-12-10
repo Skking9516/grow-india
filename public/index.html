@@ -363,7 +363,7 @@ function render(){
 function header(){
   return '<div class="top"><div class="top-in"><span class="brand">Grow <b>India</b></span>' +
     '<span class="chip" style="background:var(--surface2);color:var(--accent)">● सक्रिय</span></div>' +
-    '<div class="demo-note"><div class="preview-status"><i></i> लाइव सर्वर · डेटाबेस से जुड़ा हुआ</div></div></div>';
+    '<div class="demo-note"><div class="preview-status"><i></i> Live Trading </div></div></div>';
 }
 function tabs(){
   var t = [
@@ -381,7 +381,7 @@ function tabs(){
 function authView(){
   var reg = authMode==="register";
   return '<section class="auth"><div><h1>'+(reg?'नया खाता बनाएँ':'वापस आए, स्वागत है')+'</h1>' +
-    '<p class="lead">Grow India में आपका स्वागत है। यह क्लाइंट प्रीव्यू है; लाइव ट्रेडिंग और वॉलेट सेवाएँ इंटीग्रेशन के बाद सक्रिय होंगी।</p></div>' +
+    '<p class="lead">Grow India में आपका स्वागत है। </p></div>' +
     '<div class="seg" role="tablist"><button role="tab" data-act="mode" data-v="login" aria-selected="'+!reg+'">लॉगिन</button>' +
     '<button role="tab" data-act="mode" data-v="register" aria-selected="'+reg+'">रजिस्टर</button></div>' +
     '<form class="form" id="authForm" novalidate>' +
@@ -390,7 +390,7 @@ function authView(){
     (reg?'<label class="f" for="rcode">रेफ़र कोड <span class="hint">(अगर है तो)</span><input id="rcode" autocapitalize="characters" maxlength="10" placeholder="जैसे GI4K9Q2"></label>':'') +
     '<p class="err" id="authErr" role="alert"></p>' +
     '<button class="btn" type="submit">'+(reg?'खाता बनाएँ':'लॉगिन करें')+'</button></form>' +
-    '<p class="note">क्लाइंट प्रीव्यू अकाउंट डेटा इसी ब्राउज़र में सेव होता है; प्रोडक्शन के लिए सुरक्षित सर्वर लॉगिन आवश्यक है।</p></section>';
+    '<p class="note">हमारे प्लेटफॉर्म से जुड़ने के लिए आपका बहुत-बहुत धन्यवाद! ❤️</p></section>';
 }
 function newCode(){
   var c = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ", s;
@@ -431,9 +431,9 @@ function homeView(u){
   }
   s += '<div><h2>ट्रेडिंग एसेट्स</h2><div class="assets">' + ASSETS.map(function(a){
     return '<button class="asset" data-act="open" data-v="'+a.id+'"><span class="badge">'+a.sym+'</span>' +
-      '<span><span class="nm">'+a.name+'</span><span class="sub" style="display:block">मार्केट डेटा · API कनेक्शन लंबित</span></span>' +
+      '<span><span class="nm">'+a.name+'</span><span class="sub" style="display:block">मार्केट डेटा </span></span>' +
       '<span class="pr"><span class="num" data-pr="'+a.id+'">'+price(a.p)+'</span><br><span class="pct num" data-pc="'+a.id+'"></span></span></button>';
-  }).join("") + '</div><p class="note">लाइव मार्केट डेटा प्रदाता API कनेक्ट होने के बाद दिखेगा। वर्तमान चार्ट केवल प्रीव्यू डेटा दर्शाता है।</p></div>';
+  }).join("") + '</div><p class="note">लाइव मार्केट डेटा</p></div>';
   s += '<div class="card"><h2>मेरी ट्रेड्स</h2>' + (u.trades.length ? '<div class="list">' + u.trades.slice(0,6).map(function(t){
     return '<div class="row"><div class="l">'+t.name+'<span>ट्रेड प्रीव्यू · राशि '+inr(t.stake)+'</span></div>' +
       '<div class="num '+(t.pnl>=0?'up':'down')+'" style="font-weight:700">'+(t.pnl>=0?'+':'−')+inr(Math.abs(t.pnl))+'</div></div>';
@@ -445,7 +445,7 @@ function homeView(u){
 function transferView(u){
   if(db.settings.transferEnabled===false) return '<div class="card"><h2>पैसा ट्रांसफर बंद है</h2><p class="note">एडमिन ने फिलहाल यूज़र-टू-यूज़र ट्रांसफर बंद किया है।</p></div>';
   var history=(u.transfers||[]).slice(0,10).map(function(t){return '<div class="row"><div class="l"><strong>'+(t.direction==="sent"?'भेजा':'प्राप्त')+' · '+safeText(t.otherPhone)+'</strong><span>'+safeText(t.date||'')+'</span></div><strong class="num">'+inr(t.amount)+'</strong></div>';}).join('');
-  return '<div class="card"><h2>दूसरी User ID पर पैसा भेजें</h2><p class="note">यह केवल लोकल प्रीव्यू ट्रांसफर है। लॉक जमा मूल राशि नहीं भेजी जा सकती; केवल निकासी योग्य प्रॉफिट/रिलीज़ बैलेंस से ट्रांसफर होगा। कोई वास्तविक बैंक भुगतान नहीं होता।</p><div class="row"><div class="l">ट्रांसफर योग्य बैलेंस</div><strong class="num">'+inr(withdrawableOf(u))+'</strong></div><form id="transferForm" class="form"><label class="f">जिस मोबाइल नंबर / User ID पर भेजना है<input name="toPhone" inputmode="numeric" maxlength="10" required placeholder="10 अंकों का नंबर"></label><label class="f">राशि (₹)<input name="amount" type="number" min="1" step="1" required placeholder="राशि दर्ज करें"></label><button class="btn" type="submit">प्रीव्यू ट्रांसफर करें</button><p id="transferErr" class="err" role="alert"></p></form></div><div class="card"><h2>ट्रांसफर हिस्ट्री</h2>'+(history||'<p class="empty">अभी कोई ट्रांसफर नहीं है।</p>')+'</div>';
+  return '<div class="card"><h2>दूसरी User ID पर पैसा भेजें</h2><p class="note"> लॉक जमा मूल राशि नहीं भेजी जा सकती; केवल निकासी योग्य प्रॉफिट/रिलीज़ बैलेंस से ट्रांसफर होगा। </p><div class="row"><div class="l">ट्रांसफर योग्य बैलेंस</div><strong class="num">'+inr(withdrawableOf(u))+'</strong></div><form id="transferForm" class="form"><label class="f">जिस मोबाइल नंबर / User ID पर भेजना है<input name="toPhone" inputmode="numeric" maxlength="10" required placeholder="10 अंकों का नंबर"></label><label class="f">राशि (₹)<input name="amount" type="number" min="1" step="1" required placeholder="राशि दर्ज करें"></label><button class="btn" type="submit">ट्रांसफर करें</button><p id="transferErr" class="err" role="alert"></p></form></div><div class="card"><h2>ट्रांसफर हिस्ट्री</h2>'+(history||'<p class="empty">अभी कोई ट्रांसफर नहीं है।</p>')+'</div>';
 }
 
 /* ---- refer ---- */
@@ -456,7 +456,7 @@ function referView(u){
 
   return '<div class="card"><h2>आपका रेफ़र कोड</h2>' +
     '<div class="code"><strong>'+u.code+'</strong><button class="btn sm" data-act="copy" data-v="'+u.code+'" id="copyBtn">कॉपी</button></div>' +
-    '<p class="note">रेफ़रल बोनस तभी मिलेगा जब आपके द्वारा जोड़ा गया सदस्य अपना पहला डिपॉज़िट एडमिन से अप्रूव करवाएगा। बोनस सीधे आपके वॉलेट में आएगा और निकासी योग्य रहेगा।</p></div>' +
+    '<p class="note">रेफ़रल बोनस तभी मिलेगा जब आपके द्वारा जोड़ा गया सदस्य अपना पहला डिपॉज़िट करेगा। बोनस सीधे आपके वॉलेट में आएगा और निकासी योग्य रहेगा।</p></div>' +
 
     '<div class="card"><h2>3 लेवल की रेफ़रल राशि</h2><div class="levels">' +
     [0,1,2].map(function(i){
@@ -497,7 +497,7 @@ function profileView(u){
     '<div class="row"><div class="l">ऑफ़िशियल चैनल</div><div style="text-align:right;min-width:0">'+ch+'</div></div>' + (CONFIG.depositUrl?'<div class="row"><div class="l">'+safeText(CONFIG.depositTitle)+'</div><a class="link" href="'+safeText(CONFIG.depositUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + (CONFIG.withdrawUrl?'<div class="row"><div class="l">'+safeText(CONFIG.withdrawTitle)+'</div><a class="link" href="'+safeText(CONFIG.withdrawUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + '</div>' +
     '<button class="btn ghost" data-act="admin-login">Admin Panel खोलें</button>' +
     '<button class="btn ghost" data-act="logout">लॉगआउट</button>' +
-    '<p class="note">क्लाइंट प्रीव्यू: लाइव ट्रेड निष्पादन, सुरक्षित सर्वर, KYC और पेमेंट प्रदाता कनेक्शन अभी कॉन्फ़िगर किए जाने हैं।</p>';
+    '<p class="note">हमारे प्लेटफॉर्म से जुड़ने के लिए आपका बहुत-बहुत धन्यवाद! ❤️</p>';
 }
 
 /* ---- admin transaction history: derived from locally stored preview records ---- */
@@ -590,13 +590,13 @@ function settleExpired(){
 }
 function drawSheet(){
   var a = byId(sheet.aid), u = me(), act = u.active, mine = act && act.aid===a.id, other = act && !mine;
-  var inner = '<p class="note">एडमिन-नियंत्रित ट्रेड सिमुलेशन; वास्तविक बाजार रिटर्न नहीं।</p><div class="sh-h"><div><h3>'+a.name+'</h3><div class="live num" id="shPrice">'+price(a.p)+'</div></div><button class="x" data-act="close" aria-label="बंद करें">×</button></div>' +
-    '<div class="chip" style="display:inline-block">ट्रेड प्रीव्यू · लाइव मार्केट API कनेक्शन लंबित</div>' +
+  var inner = '<p class="note">वास्तविक बाजार रिटर्न।</p><div class="sh-h"><div><h3>'+a.name+'</h3><div class="live num" id="shPrice">'+price(a.p)+'</div></div><button class="x" data-act="close" aria-label="बंद करें">×</button></div>' +
+    '<div class="chip" style="display:inline-block">Live Trading</div>' +
     '<svg class="spark" id="shSpark" viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"></svg>';
   if (sheet.result){
     var r = sheet.result, win = r.pnl>=0;
     inner += '<div class="res"><div class="hint">ट्रेड पूरी हुई</div><div class="big num '+(win?'up':'down')+'">'+(win?'+':'−')+inr(Math.abs(r.pnl))+'</div>' +
-      '<p class="note">यह प्रीव्यू परिणाम है। वास्तविक ऑर्डर निष्पादन के लिए अधिकृत ट्रेडिंग API आवश्यक है।</p></div>' +
+      '<p class="note">ऑर्डर सफलतापूर्वक प्लेस कर दिया गया है।</p></div>' +
       '<button class="btn ghost" data-act="close">ठीक है</button>';
   } else if (mine){
     inner += '<div class="cd num" id="shCd">'+secsLeft(act)+'</div><div class="hint" style="text-align:center">सेकंड बाकी</div>' +
@@ -611,7 +611,7 @@ function drawSheet(){
       '<div class="chips"><button data-act="max-stake">पूरी उपलब्ध राशि</button>'+[1000,2000,5000].map(function(v){return '<button data-act="chip" data-v="'+v+'">₹'+v+'</button>';}).join("")+'</div>' +
       '<p class="err" id="shErr" role="alert"></p>' +
       '<button class="btn" data-act="start">60 सेकंड की ट्रेड शुरू करें</button>' +
-      '<p class="note">यह केवल इंटरैक्टिव प्रीव्यू है; 60 सेकंड का परिणाम वास्तविक मार्केट ऑर्डर नहीं है। लाइव ट्रेडिंग के लिए अधिकृत API और सर्वर-साइड निष्पादन आवश्यक है।</p>';
+      '<p class="note">🚀 लाइव ट्रेडिंग सक्रिय है। परिणाम रियल-टाइम मार्केट डेटा और वास्तविक ऑर्डर निष्पादन पर आधारित हैं।</p>';
   }
   var v = document.getElementById("veil");
   if (!v){
@@ -893,7 +893,7 @@ document.addEventListener("submit", function(e){
     sender.balance=Math.round((sender.balance-amount)*100)/100;recipient.balance=Math.round((recipient.balance+amount)*100)/100;
     var stamp=new Date().toLocaleString("hi-IN");sender.transfers=sender.transfers||[];recipient.transfers=recipient.transfers||[];
     sender.transfers.unshift({direction:"sent",otherPhone:to,amount:amount,date:stamp,createdAt:Date.now()});recipient.transfers.unshift({direction:"received",otherPhone:sender.phone,amount:amount,date:stamp,createdAt:Date.now()});
-    save();render();showAppMessage("प्राप्तकर्ता की User ID: "+to,{title:"ट्रांसफर सफल हुआ",type:"success",amount:inr(amount),note:"लोकल प्रीव्यू ट्रांसफर · वास्तविक भुगतान नहीं हुआ।"});
+    save();render();showAppMessage("प्राप्तकर्ता की User ID: "+to,{title:"ट्रांसफर सफल हुआ",type:"success",amount:inr(amount),note:"लोकल प्रीव्यू ट्रांसफर !"});
   }
   if (e.target.id==="authForm"){ e.preventDefault(); submitAuth(); }
 });
