@@ -5,6 +5,10 @@
 <title>Grow India</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#08764f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grow India">
+<link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
@@ -342,6 +346,30 @@ function availableOf(u){ return Math.max(0, Number(u && u.balance || 0) - locked
 function safeText(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function masked(v){ v=String(v||""); return v.length>4 ? "••••"+v.slice(-4) : (v?"••••":"सेट नहीं है"); }
 
+/* ---- Home Screen Shortcut / PWA Install Helper ---- */
+var deferredHomePrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredHomePrompt = e;
+});
+function triggerHomeScreenInstall(){
+  if (deferredHomePrompt) {
+    deferredHomePrompt.prompt();
+    deferredHomePrompt.userChoice.then(function(choice){
+      deferredHomePrompt = null;
+      if (choice && choice.outcome === "accepted") {
+        showAppMessage("Grow India आपकी होम स्क्रीन पर ऐड हो रहा है।", { title: "होम स्क्रीन पर ऐड करें", type: "success" });
+      }
+    });
+    return;
+  }
+  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+  var guide = isIos
+    ? "Safari में नीचे Share (↑) बटन दबाएं और 'Add to Home Screen' चुनें।"
+    : "ब्राउज़र के ऊपर दाएं (⋮) मेनू पर टैप करें और 'Add to Home screen' या 'Install app' चुनें।";
+  showAppMessage(guide, { title: "होम स्क्रीन पर वेब पेज ऐड करें", type: "info" });
+}
+
 /* ---- simulated market ---- */
 var ASSETS = [
   {id:"btc", sym:"BTC", name:"बिटकॉइन", base:7800000, vol:.0042},
@@ -568,6 +596,7 @@ function profileView(u){
     '<div class="card kv"><h2>मदद और सपोर्ट</h2>' +
     '<div class="row"><div class="l">हेल्प सपोर्ट नंबर</div><div style="text-align:right">'+sup+'</div></div>' +
     '<div class="row"><div class="l">ऑफ़िशियल चैनल</div><div style="text-align:right;min-width:0">'+ch+'</div></div>' + (CONFIG.depositUrl?'<div class="row"><div class="l">'+safeText(CONFIG.depositTitle)+'</div><a class="link" href="'+safeText(CONFIG.depositUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + (CONFIG.withdrawUrl?'<div class="row"><div class="l">'+safeText(CONFIG.withdrawTitle)+'</div><a class="link" href="'+safeText(CONFIG.withdrawUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + '</div>' +
+    '<button class="btn" data-act="home-shortcut">होम स्क्रीन पर वेब पेज ऐड करें</button>' +
     '<button class="btn ghost" data-act="admin-login">Admin Panel खोलें</button>' +
     '<button class="btn ghost" data-act="logout">लॉगआउट</button>' +
     '<p class="note">हमारे प्लेटफॉर्म से जुड़ने के लिए आपका बहुत-बहुत धन्यवाद! ❤️</p>';
@@ -898,6 +927,7 @@ document.addEventListener("click", function(e){
   var b = e.target.closest("[data-act]"); if (!b) return;
   var act = b.getAttribute("data-act"), v = b.getAttribute("data-v"), u = me();
   if (act==="account-close"){var av=document.getElementById("accountVeil");if(av)av.remove();}
+  else if (act==="home-shortcut"){ triggerHomeScreenInstall(); }
   else if (act==="mode"){ authMode = v; render(); }
   else if (act==="tab"){ location.hash = v; window.scrollTo(0,0); }
   else if (act==="jump-section"){ var target=document.getElementById(v); if(target) target.scrollIntoView({behavior:"smooth",block:"start"}); }
