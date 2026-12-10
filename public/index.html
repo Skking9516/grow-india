@@ -294,17 +294,49 @@ function referralLevels(u){
   return levels;
 }
 function referralCommission(u){
-  var levels = referralLevels(u), total = 0;
-  levels.forEach(function(group, i){
-    group.forEach(function(member){
-      (member.requests || []).forEach(function(r){
-        if (r.type === "withdraw" && String(r.status || "").indexOf("स्वीकृत") === 0){
-          total += Number(r.amount || 0) * COMMISSION_RATES[i] / 100;
-        }
-      });
-    });
+  var total = 0;
+  (u.referralLedger || []).forEach(function(entry){
+    total += Number(entry.amount || 0);
   });
   return Math.round(total * 100) / 100;
+}
+
+/* किसी यूज़र के पहले approved deposit पर 3 levels का referral bonus */
+function awardReferralBonuses(depositUser, request){
+  if (!depositUser || depositUser.referralBonusPaidAt) return;
+  var depositAmount = Number(request && request.amount || 0);
+  if (!Number.isFinite(depositAmount) || depositAmount <= 0) return;
+
+  // एक ही यूज़र के पहले approved deposit पर ही बोनस दिया जाएगा।
+  depositUser.referralBonusPaidAt = Date.now();
+  if (!depositUser.ref || db.settings.referralEnabled === false) return;
+
+  var referralCode = depositUser.ref;
+  for (var level = 0; level < 3; level++){
+    if (!referralCode) break;
+    var referrer = codeOwner(referralCode);
+    if (!referrer) break;
+
+    var bonus = Math.round(depositAmount * COMMISSION_RATES[level]) / 100;
+    bonus = Math.round(bonus * 100) / 100;
+    if (bonus > 0){
+      // बोनस balance में जुड़ता है, depositHoldAmount में नहीं;
+      // इसलिए यह निकासी योग्य रहेगा।
+      referrer.balance = Math.round((Number(referrer.balance || 0) + bonus) * 100) / 100;
+      referrer.points = Math.round((Number(referrer.points || 0) + bonus) * 100) / 100;
+      if (!Array.isArray(referrer.referralLedger)) referrer.referralLedger = [];
+      referrer.referralLedger.unshift({
+        from: depositUser.phone,
+        level: level + 1,
+        deposit: depositAmount,
+        rate: COMMISSION_RATES[level],
+        amount: bonus,
+        requestId: request.id || "",
+        date: Date.now()
+      });
+    }
+    referralCode = referrer.ref;
+  }
 }
 function rateBadges(){
   return '<div class="chips">' + COMMISSION_RATES.map(function(rate, i){
@@ -380,8 +412,6 @@ function submitAuth(){
   if (rc && db.settings.referralEnabled===false){ err.textContent = "रेफ़रल सुविधा फिलहाल बंद है।"; return; }
   if (rc){ if (!codeOwner(rc)) { err.textContent = "यह रेफ़र कोड नहीं मिला। सही कोड डालें या खाली छोड़ दें।"; return; } ref = rc; }
   db.users[phone] = { phone: phone, pw: hash(pass), code: newCode(), ref: ref, balance: START_BALANCE, points: 0, trades: [], requests: [], active: null, joined: Date.now() };
-  var up = ref, lvl = 0;
-  while (up && lvl < 3){ var o = codeOwner(up); if (!o) break; o.points += POINTS[lvl]; up = o.ref; lvl++; }
   db.session = phone; save(); route = "home"; render();
 }
 
@@ -426,18 +456,18 @@ function referView(u){
 
   return '<div class="card"><h2>आपका रेफ़र कोड</h2>' +
     '<div class="code"><strong>'+u.code+'</strong><button class="btn sm" data-act="copy" data-v="'+u.code+'" id="copyBtn">कॉपी</button></div>' +
-    '<p class="note">जब कोई व्यक्ति इस रेफ़रल कोड से रजिस्टर करता है, तो आपको रेफ़रल पर मिलने वाली राशि रुपये में दिखाई जाएगी।</p></div>' +
+    '<p class="note">रेफ़रल बोनस तभी मिलेगा जब आपके द्वारा जोड़ा गया सदस्य अपना पहला डिपॉज़िट एडमिन से अप्रूव करवाएगा। बोनस सीधे आपके वॉलेट में आएगा और निकासी योग्य रहेगा।</p></div>' +
 
     '<div class="card"><h2>3 लेवल की रेफ़रल राशि</h2><div class="levels">' +
     [0,1,2].map(function(i){
       return '<div class="lvl"><span class="lb">'+(i+1)+'</span><span>'+['सीधे जुड़े (लेवल 1)','लेवल 2','लेवल 3'][i] +
-        '<br><span class="hint">'+levels[i].length+' सदस्य</span></span><span class="pt num">'+POINTS[i]+'</span></div>';
+        '<br><span class="hint">'+levels[i].length+' सदस्य</span></span><span class="pt num">'+COMMISSION_RATES[i]+'%</span></div>';
     }).join("") + '</div></div>' +
 
     '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center">' +
-    '<strong>Referral commission (Preview)</strong><strong class="num" style="font-size:30px;color:var(--saffron)">' +
+    '<strong>Referral Bonus (पहले approved deposit पर)</strong><strong class="num" style="font-size:30px;color:var(--saffron)">' +
     inr(totalCommission) + '</strong></div>' + rateBadges() +
-    '<p class="note">यह रेफ़रल कमीशन केवल प्रीव्यू गणना है। वास्तविक भुगतान के लिए सर्वर-साइड लेजर और भुगतान प्रदाता आवश्यक हैं।</p></div>' +
+    '<p class="note">बोनस पहले approved deposit पर एक बार मिलता है। डिपॉज़िट की मूल राशि लॉक रहती है; रेफ़रल बोनस लॉक नहीं होता।</p></div>' +
 
     '<div class="card"><small class="hint">आपकी कुल रेफ़रल राशि</small>' +
     '<div class="num" style="font-family:var(--font-display);font-size:34px;font-weight:700;color:var(--saffron)">'+inr(u.points)+'</div></div>';
@@ -746,9 +776,16 @@ document.addEventListener("click", function(e){
     if(!found||found.request.status!=="लंबित"){showAppMessage("यह अनुरोध पहले ही प्रोसेस हो चुका है।");return;}
     if(act==="request-approve"){
       if(found.request.type==="deposit"){
-        found.user.balance=Math.round((found.user.balance+found.request.amount)*100)/100;
-        found.user.depositHoldAmount=Math.round((depositHoldOf(found.user)+found.request.amount)*100)/100;
-        found.request.status="स्वीकृत · निकासी लॉक (Preview)";
+        found.user.balance=Math.round((Number(found.user.balance || 0)+Number(found.request.amount || 0))*100)/100;
+
+        // केवल जमा की मूल राशि लॉक होगी।
+        found.user.depositHoldAmount=Math.round((depositHoldOf(found.user)+Number(found.request.amount || 0))*100)/100;
+
+        // पहले approved deposit पर referral bonus सीधे referrer के wallet में।
+        // Bonus को depositHoldAmount में नहीं जोड़ा जाता, इसलिए यह withdrawable है।
+        awardReferralBonuses(found.user, found.request);
+
+        found.request.status="स्वीकृत · Deposit Locked";
       }
       else {
         if(found.request.amount>withdrawableOf(found.user)){showAppMessage("निकासी योग्य प्रॉफिट/रिलीज़ बैलेंस पर्याप्त नहीं है। जमा की मूल राशि निकालने के लिए एडमिन रिलीज़ जरूरी है।");return;}
