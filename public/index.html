@@ -491,7 +491,7 @@ function profileView(u){
     '<div class="security-actions"><button class="btn" data-act="bank-save">'+(u.bank?'बैंक विवरण बदलें':'बैंक विवरण जोड़ें')+'</button>' +
     '<button class="btn ghost" data-act="pin-set">'+(u.securityPin?'PIN बदलें':'पहले PIN सेट करें')+'</button>' +
     '<button class="btn ghost" data-act="password-change">पासवर्ड बदलें</button></div>' +
-    '<p class="note">बैंक विवरण सेव करने से पहले 4–6 अंकों का PIN आवश्यक है। यह ब्राउज़र-आधारित प्रीव्यू स्टोरेज है; वास्तविक सुरक्षा के लिए सर्वर-साइड सुरक्षा जरूरी है।</p></div>' +
+    '<p class="note">बैंक विवरण सेव करने से पहले 4–6 अंकों का PIN आवश्यक है।</p></div>' +
     '<div class="card kv"><h2>मदद और सपोर्ट</h2>' +
     '<div class="row"><div class="l">हेल्प सपोर्ट नंबर</div><div style="text-align:right">'+sup+'</div></div>' +
     '<div class="row"><div class="l">ऑफ़िशियल चैनल</div><div style="text-align:right;min-width:0">'+ch+'</div></div>' + (CONFIG.depositUrl?'<div class="row"><div class="l">'+safeText(CONFIG.depositTitle)+'</div><a class="link" href="'+safeText(CONFIG.depositUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + (CONFIG.withdrawUrl?'<div class="row"><div class="l">'+safeText(CONFIG.withdrawTitle)+'</div><a class="link" href="'+safeText(CONFIG.withdrawUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + '</div>' +
