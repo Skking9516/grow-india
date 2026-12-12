@@ -278,11 +278,15 @@ if(db.settings.transferEnabled===undefined) db.settings.transferEnabled=true;
 if(db.settings.referralEnabled===undefined) db.settings.referralEnabled=true;
 Object.keys(CONFIG).forEach(function(k){ if(db.settings[k]!==undefined) CONFIG[k]=db.settings[k]; });
 
-// Save data to MongoDB Server (and keep session in sessionStorage so each browser tab/device has its own login session)
+function clearSavedSession(){
+  try { localStorage.removeItem(KEY + '_session'); } catch(e){}
+}
+
+// Save data to MongoDB Server; persist only the session identifier in browser storage.
 function save(){
   try {
-    if (db.session) sessionStorage.setItem(KEY + '_session', db.session);
-    else sessionStorage.removeItem(KEY + '_session');
+    if (db.session) localStorage.setItem(KEY + '_session', db.session);
+    else clearSavedSession();
   } catch(e){}
   
   var payload = { users: db.users, settings: db.settings };
@@ -309,13 +313,14 @@ async function initServerData(){
   if(db.settings.referralEnabled===undefined) db.settings.referralEnabled=true;
   Object.keys(CONFIG).forEach(function(k){ if(db.settings[k]!==undefined) CONFIG[k]=db.settings[k]; });
   try {
-    var savedSession = sessionStorage.getItem(KEY + '_session');
+    var savedSession = localStorage.getItem(KEY + '_session');
     if (savedSession && db.users[savedSession] && !db.users[savedSession].blocked) {
       db.session = savedSession;
     } else {
       db.session = null;
+      if (savedSession) clearSavedSession();
     }
-  } catch(e){}
+  } catch(e){ db.session = null; }
   settleExpired();
   onHash();
 }
@@ -329,7 +334,7 @@ function me(){
   if (!u || u.blocked) {
     var wasBlocked = u && u.blocked;
     db.session = null;
-    try { sessionStorage.removeItem(KEY + '_session'); } catch(e){}
+    clearSavedSession();
     if (wasBlocked) {
       setTimeout(function(){
         showAppMessage("आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है।", { title: "अकाउंट ब्लॉक है", type: "info" });
@@ -339,6 +344,15 @@ function me(){
   }
   return u;
 }
+
+window.addEventListener("storage", function(e){
+  if (e.key !== KEY + '_session' || e.newValue !== null || !db.session) return;
+  db.session = null;
+  adminUnlocked = false;
+  adminSelectedReq = null;
+  location.hash = "";
+  render();
+});
 
 function lockedOf(u){ return Math.max(0, Number(u && u.lockedAmount) || 0); }
 function depositHoldOf(u){ return Math.max(0, Number(u && u.depositHoldAmount) || 0); }
