@@ -101,6 +101,8 @@ h2{font-family:var(--font-display);font-size:17px;margin:0 0 10px;font-weight:60
 .lvl .lb{width:34px;height:34px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:700;color:var(--accent)}
 .code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border-radius:12px;padding:12px 14px}
 .code strong{font-family:var(--font-display);font-size:22px;letter-spacing:.08em;user-select:all}
+.link-box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border-radius:12px;padding:12px 14px;margin-top:10px}
+.link-box span{font-size:13px;word-break:break-all;user-select:all;color:var(--fg)}
 .kv{display:grid;gap:0}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0}
 a.link{color:var(--accent);font-weight:600;word-break:break-all}
@@ -282,6 +284,48 @@ function clearSavedSession(){
   try { localStorage.removeItem(KEY + '_session'); } catch(e){}
 }
 
+/* ---- Referral Link & Auto-Fill Helpers ---- */
+var pendingRefCode = "";
+function extractRefFromUrl(){
+  try {
+    var params = new URLSearchParams(location.search || "");
+    var fromQuery = (params.get("ref") || params.get("invite") || params.get("rcode") || "").trim().toUpperCase();
+    if (fromQuery) return fromQuery;
+
+    var rawHash = (location.hash || "").replace(/^#/, "");
+    var qIdx = rawHash.indexOf("?");
+    if (qIdx !== -1) {
+      var hp = new URLSearchParams(rawHash.slice(qIdx + 1));
+      var fromHashQuery = (hp.get("ref") || hp.get("invite") || hp.get("rcode") || "").trim().toUpperCase();
+      if (fromHashQuery) return fromHashQuery;
+    }
+    var m = rawHash.match(/ref=([A-Za-z0-9_-]+)/i);
+    if (m && m[1]) return m[1].trim().toUpperCase();
+  } catch(e){}
+  return "";
+}
+function initReferralFromLink(){
+  var code = extractRefFromUrl();
+  if (!code) {
+    try { code = (sessionStorage.getItem(KEY + "_pending_ref") || "").trim().toUpperCase(); } catch(e){}
+  } else {
+    try { sessionStorage.setItem(KEY + "_pending_ref", code); } catch(e){}
+  }
+  if (code) {
+    pendingRefCode = code;
+    if (!db.session) authMode = "register";
+  }
+}
+function clearPendingRef(){
+  pendingRefCode = "";
+  try { sessionStorage.removeItem(KEY + "_pending_ref"); } catch(e){}
+}
+function getReferralLink(code){
+  var base = location.origin + location.pathname;
+  return base + "?ref=" + encodeURIComponent(String(code || "").trim().toUpperCase());
+}
+initReferralFromLink();
+
 // Save data to MongoDB Server; persist only the session identifier in browser storage.
 function save(){
   try {
@@ -321,6 +365,7 @@ async function initServerData(){
       if (savedSession) clearSavedSession();
     }
   } catch(e){ db.session = null; }
+  initReferralFromLink();
   settleExpired();
   onHash();
 }
@@ -494,7 +539,7 @@ function authView(){
     '<form class="form" id="authForm" novalidate>' +
     '<label class="f" for="phone">मोबाइल नंबर<input id="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 अंकों का नंबर"></label>' +
     '<label class="f" for="pass">पासवर्ड<input id="pass" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" placeholder="कम से कम 6 अक्षर"></label>' +
-    (reg?'<label class="f" for="rcode">रेफ़र कोड <span class="hint">(अगर है तो)</span><input id="rcode" autocapitalize="characters" maxlength="10" placeholder="जैसे GI4K9Q2"></label>':'') +
+    (reg?'<label class="f" for="rcode">रेफ़र कोड <span class="hint">'+(pendingRefCode?'(लिंक से ऑटो-फ़िल हुआ)':'(अगर है तो)')+'</span><input id="rcode" autocapitalize="characters" maxlength="10" value="'+safeText(pendingRefCode||"")+'" placeholder="जैसे GI4K9Q2"></label>':'') +
     '<p class="err" id="authErr" role="alert"></p>' +
     '<button class="btn" type="submit">'+(reg?'खाता बनाएँ':'लॉगिन करें')+'</button></form>' +
     '<p class="note">हमारे प्लेटफॉर्म से जुड़ने के लिए आपका बहुत-बहुत धन्यवाद! ❤️</p></section>';
@@ -514,14 +559,15 @@ function submitAuth(){
     var u = db.users[phone];
     if (!u || u.pw !== hash(pass)) { err.textContent = "नंबर या पासवर्ड ग़लत है।"; return; }
     if (u.blocked) { err.textContent = "आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है।"; return; }
-    db.session = phone; save(); route = "home"; settleExpired(); render(); return;
+    db.session = phone; clearPendingRef(); save(); route = "home"; settleExpired(); render(); return;
   }
   if (db.users[phone]) { err.textContent = "यह नंबर पहले से रजिस्टर है। लॉगिन करें।"; return; }
-  var rc = (document.getElementById("rcode").value || "").trim().toUpperCase(), ref = "";
+  var rcInput = document.getElementById("rcode");
+  var rc = ((rcInput ? rcInput.value : "") || pendingRefCode || "").trim().toUpperCase(), ref = "";
   if (rc && db.settings.referralEnabled===false){ err.textContent = "रेफ़रल सुविधा फिलहाल बंद है।"; return; }
   if (rc){ if (!codeOwner(rc)) { err.textContent = "यह रेफ़र कोड नहीं मिला। सही कोड डालें या खाली छोड़ दें।"; return; } ref = rc; }
   db.users[phone] = { phone: phone, pw: hash(pass), code: newCode(), ref: ref, balance: START_BALANCE, points: 0, trades: [], requests: [], active: null, blocked: false, joined: Date.now() };
-  db.session = phone; save(); route = "home"; render();
+  db.session = phone; clearPendingRef(); save(); route = "home"; render();
 }
 
 /* ---- home ---- */
@@ -561,10 +607,12 @@ function referView(u){
   if(db.settings.referralEnabled===false) return '<div class="card"><h2>रेफ़रल सुविधा बंद है</h2><p class="note">एडमिन ने फिलहाल रेफ़रल रजिस्ट्रेशन/पेज बंद किया है।</p></div>';
   var levels = referralLevels(u);
   var totalCommission = referralCommission(u);
+  var refLink = getReferralLink(u.code);
 
-  return '<div class="card"><h2>आपका रेफ़र कोड</h2>' +
-    '<div class="code"><strong>'+u.code+'</strong><button class="btn sm" data-act="copy" data-v="'+u.code+'" id="copyBtn">कॉपी</button></div>' +
-    '<p class="note">रेफ़रल बोनस तभी मिलेगा जब आपके द्वारा जोड़ा गया सदस्य अपना पहला डिपॉज़िट करेगा। बोनस सीधे आपके वॉलेट में आएगा और निकासी योग्य रहेगा।</p></div>' +
+  return '<div class="card"><h2>आपका रेफ़र कोड और रेफ़र लिंक</h2>' +
+    '<div class="code"><strong>'+safeText(u.code)+'</strong><button class="btn sm" data-act="copy" data-v="'+safeText(u.code)+'" id="copyBtn">कॉपी</button></div>' +
+    '<div class="link-box"><span id="refLinkText">'+safeText(refLink)+'</span><button class="btn sm" data-act="copy-link" data-v="'+safeText(refLink)+'" id="copyLinkBtn">लिंक कॉपी</button></div>' +
+    '<p class="note">यह रेफ़र लिंक कॉपी करके भेजें। इस लिंक पर क्लिक करके रजिस्टर करने पर आपका रेफ़र कोड अपने आप भर जाएगा। रेफ़रल बोनस तभी मिलेगा जब जुड़ा सदस्य अपना पहला डिपॉज़िट करेगा।</p></div>' +
 
     '<div class="card"><h2>3 लेवल की रेफ़रल राशि</h2><div class="levels">' +
     [0,1,2].map(function(i){
@@ -925,7 +973,10 @@ function performAdminReset(scope){
 }
 
 /* ---- events ---- */
-document.addEventListener("input",function(e){if(e.target.id==="adminUserSearch"){var q=e.target.value.replace(/\D/g,"");document.querySelectorAll(".admin-user-card").forEach(function(card){card.style.display=(!q||card.getAttribute("data-phone").indexOf(q)!==-1)?"flex":"none";});}});
+document.addEventListener("input",function(e){
+  if(e.target.id==="adminUserSearch"){var q=e.target.value.replace(/\D/g,"");document.querySelectorAll(".admin-user-card").forEach(function(card){card.style.display=(!q||card.getAttribute("data-phone").indexOf(q)!==-1)?"flex":"none";});}
+  if(e.target.id==="rcode"){pendingRefCode=(e.target.value||"").trim().toUpperCase();try{if(pendingRefCode)sessionStorage.setItem(KEY+"_pending_ref",pendingRefCode);else sessionStorage.removeItem(KEY+"_pending_ref");}catch(err){}}
+});
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-act]"); if (!b) return;
   var act = b.getAttribute("data-act"), v = b.getAttribute("data-v"), u = me();
@@ -956,10 +1007,11 @@ document.addEventListener("click", function(e){
     var bl = document.getElementById("balAmt"); if (bl) bl.textContent = inr(u.balance);
   }
   else if (act==="wallet"){ openWalletDialog(v); }
-  else if (act==="copy"){
-    var done = function(){ b.textContent = "कॉपी हो गया"; setTimeout(function(){ b.textContent = "कॉपी"; }, 1500); };
-    try { navigator.clipboard.writeText(v).then(done, function(){ b.textContent = "कोड को दबाकर कॉपी करें"; }); }
-    catch(x){ b.textContent = "कोड को दबाकर कॉपी करें"; }
+  else if (act==="copy" || act==="copy-link"){
+    var origLabel = act==="copy-link" ? "लिंक कॉपी" : "कॉपी";
+    var done = function(){ b.textContent = "कॉपी हो गया"; setTimeout(function(){ b.textContent = origLabel; }, 1500); };
+    try { navigator.clipboard.writeText(v).then(done, function(){ b.textContent = "दबाकर कॉपी करें"; setTimeout(function(){ b.textContent = origLabel; }, 1800); }); }
+    catch(x){ b.textContent = "दबाकर कॉपी करें"; setTimeout(function(){ b.textContent = origLabel; }, 1800); }
   }
   else if (act==="pin-set"){ openAccountForm("pin"); }
   else if (act==="bank-save"){ if(!u.securityPin){openAccountForm("pin");return;} openAccountForm("bank"); }
@@ -1154,6 +1206,7 @@ document.addEventListener("submit", function(e){
   if (e.target.id==="authForm"){ e.preventDefault(); submitAuth(); }
 });
 function onHash(){
+  initReferralFromLink();
   var h = (location.hash||"").replace("#","");
   route = h.indexOf("deposit/")===0 ? "deposit" : (["refer","profile","transfer","deposit-history","withdraw-history"].indexOf(h)>=0) ? h : (h==="admin" && adminUnlocked ? "admin" : "home");
   render();
