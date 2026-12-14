@@ -103,6 +103,10 @@ h2{font-family:var(--font-display);font-size:17px;margin:0 0 10px;font-weight:60
 .code strong{font-family:var(--font-display);font-size:22px;letter-spacing:.08em;user-select:all}
 .link-box{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border-radius:12px;padding:12px 14px;margin-top:10px}
 .link-box span{font-size:13px;word-break:break-all;user-select:all;color:var(--fg)}
+.deposit-help-box{background:var(--saffron-bg);border:1px solid color-mix(in srgb,var(--saffron) 30%,var(--line));border-radius:14px;padding:12px 14px;margin:12px 0 14px;display:grid;gap:6px}
+.deposit-help-title{font-weight:700;font-size:14px;color:var(--saffron);margin:0}
+.deposit-help-text{font-size:13px;line-height:1.5;color:var(--fg);margin:0}
+.deposit-help-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:2px}
 .kv{display:grid;gap:0}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0}
 a.link{color:var(--accent);font-weight:600;word-break:break-all}
@@ -648,7 +652,7 @@ function profileView(u){
     '<button class="btn ghost" data-act="pin-set">'+(u.securityPin?'PIN बदलें':'पहले PIN सेट करें')+'</button>' +
     '<button class="btn ghost" data-act="password-change">पासवर्ड बदलें</button></div>' +
     '<p class="note">बैंक विवरण सेव करने से पहले 4–6 अंकों का PIN आवश्यक है।</p></div>' +
-    '<div class="card kv"><h2>मदद और सपोर्ट</h2>' +
+    '<div class="card kv" id="supportSection"><h2>मदद और सपोर्ट</h2>' +
     '<div class="row"><div class="l">हेल्प सपोर्ट नंबर</div><div style="text-align:right">'+sup+'</div></div>' +
     '<div class="row"><div class="l">ऑफ़िशियल चैनल</div><div style="text-align:right;min-width:0">'+ch+'</div></div>' + (CONFIG.depositUrl?'<div class="row"><div class="l">'+safeText(CONFIG.depositTitle)+'</div><a class="link" href="'+safeText(CONFIG.depositUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + (CONFIG.withdrawUrl?'<div class="row"><div class="l">'+safeText(CONFIG.withdrawTitle)+'</div><a class="link" href="'+safeText(CONFIG.withdrawUrl)+'" target="_blank" rel="noopener">खोलें</a></div>':'') + '</div>' +
     '<a class="btn" id="apkDownloadBtn" data-act="apk-download" href="'+APK_DOWNLOAD_URL+'" download="Grow.India.apk" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Android App डाउनलोड करें (APK)</a>' +
@@ -1401,7 +1405,21 @@ function requestHistoryView(u, kind){
 function depositPage(u){
  var id=(location.hash||'').split('/')[1],q=(u.requests||[]).find(function(q){return String(q.id)===id&&q.type==='deposit';});if(!q)return '<div class="card">रिक्वेस्ट नहीं मिली।</div>';
  var expiry=q.paymentInfoSent?q.paymentExpiresAt:q.expiresAt;
- return '<div class="card"><h2>Deposit Payment · '+inr(q.amount)+'</h2><p>Request: '+safeText(q.id)+' · '+safeText(q.status)+'</p>'+(q.status==='लंबित'?'<div class="deposit-timer" data-expiry="'+Number(expiry||0)+'">टाइमर लोड हो रहा है…</div><p class="note">समय पूरा होने पर ऑटो अप्रूवल/रद्द नहीं होगा।</p>':'')+(q.paymentInfoSent?'<img class="payment-image" src="'+safeText(q.paymentPhoto||'')+'" alt="Payment QR"><p>UPI: '+safeText(q.paymentUpi||'')+'</p>':'<p>एडमिन से QR/UPI का इंतज़ार है।</p>')+(q.proofPhoto?'<p>प्रमाण जमा है · UTR: '+safeText(q.utr||'')+'</p><img class="payment-image" src="'+safeText(q.proofPhoto)+'" alt="आपका प्रमाण">':'')+(q.status==='लंबित'?'<form id="proofForm" data-request="'+safeText(q.id)+'" class="form"><label class="f">UTR / Transaction ID<input name="utr" required minlength="6" maxlength="64"></label><label class="f">स्क्रीनशॉट · JPG/PNG/WebP, अधिकतम 1 MB<input type="file" name="photo" accept="image/png,image/jpeg,image/webp" required></label><button class="btn sm">प्रमाण जमा करें</button></form>':'')+'</div>';
+ var tgLink = CONFIG.channel ? '<a class="link" href="'+safeText(CONFIG.channel)+'" target="_blank" rel="noopener">Telegram हेल्प एंड सपोर्ट खोलें</a>' : '<button type="button" class="btn sm ghost" data-act="tab" data-v="profile">हेल्प एंड सपोर्ट सेक्शन खोलें</button>';
+ var telLink = CONFIG.support ? '<a class="link" href="tel:'+safeText(CONFIG.support)+'">सपोर्ट कॉल: '+safeText(CONFIG.support)+'</a>' : '';
+ var helpBox = '<div class="deposit-help-box">' +
+   '<p class="deposit-help-title">डिपॉजिट में कोई भी समस्या हो तो हेल्प एंड सपोर्ट सेक्शन में मैसेज करें</p>' +
+   '<p class="deposit-help-text">यदि डिपॉजिट में <strong>QR कोड</strong> शो हो रहा है और <strong>UPI ID</strong> नहीं आ रही है, या <strong>QR कोड, UPI ID और कोई भी जानकारी</strong> नहीं मिल रही है या कोई अन्य प्रॉब्लम आ रही है, तो <strong>हेल्प एंड सपोर्ट सेक्शन</strong> या <strong>Telegram के हेल्प एंड सपोर्ट सेक्शन</strong> में जाकर मैसेज करें और बात करें — आपकी समस्या हल कर दी जाएगी।</p>' +
+   '<div class="deposit-help-links">' + tgLink + (telLink ? '<span>·</span>' + telLink : '') + '</div>' +
+   '</div>';
+
+ return '<div class="card"><h2>Deposit Payment · '+inr(q.amount)+'</h2><p>Request: '+safeText(q.id)+' · '+safeText(q.status)+'</p>' +
+   helpBox +
+   (q.status==='लंबित'?'<div class="deposit-timer" data-expiry="'+Number(expiry||0)+'">टाइमर लोड हो रहा है…</div><p class="note">समय पूरा होने पर ऑटो अप्रूवल/रद्द नहीं होगा।</p>':'') +
+   (q.paymentInfoSent?'<img class="payment-image" src="'+safeText(q.paymentPhoto||'')+'" alt="Payment QR"><p>UPI: '+(q.paymentUpi?'<strong>'+safeText(q.paymentUpi)+'</strong>':'<span class="hint">UPI ID उपलब्ध नहीं है — कृपया हेल्प एंड सपोर्ट / Telegram सपोर्ट में मैसेज करें।</span>')+'</p>':'<p>एडमिन से QR/UPI का इंतज़ार है। यदि शो न हो तो हेल्प एंड सपोर्ट / Telegram सपोर्ट में मैसेज करें।</p>') +
+   (q.proofPhoto?'<p>प्रमाण जमा है · UTR: '+safeText(q.utr||'')+'</p><img class="payment-image" src="'+safeText(q.proofPhoto)+'" alt="आपका प्रमाण">':'') +
+   (q.status==='लंबित'?'<form id="proofForm" data-request="'+safeText(q.id)+'" class="form"><label class="f">UTR / Transaction ID<input name="utr" required minlength="6" maxlength="64"></label><label class="f">स्क्रीनशॉट · JPG/PNG/WebP, अधिकतम 1 MB<input type="file" name="photo" accept="image/png,image/jpeg,image/webp" required></label><button class="btn sm">प्रमाण जमा करें</button></form>':'') +
+   '</div>';
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act="admin-section"]');if(b&&adminUnlocked){adminSection=b.dataset.v;adminSelectedReq=null;render();window.scrollTo(0,0);}});
 document.addEventListener('submit',function(e){
