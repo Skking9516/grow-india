@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#08764f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grow India">
-<link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
@@ -59,10 +58,10 @@ label.f input,label.f textarea,select{width:100%;padding:12px;border:1.5px solid
 .assets{display:grid;gap:8px}
 .asset{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
 .badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--surface2);color:var(--accent)}
-.up{color:var(--up)}.down{color:var(--down)}
 .list{display:grid;gap:0}
 .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
+.row .l{color:var(--muted);font-size:13px}
 .kv{display:grid}
 .wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .history-links{display:grid;gap:8px;margin-top:12px}
@@ -81,16 +80,12 @@ label.f input,label.f textarea,select{width:100%;padding:12px;border:1.5px solid
 .req-summary-row:first-child{border-top:0}
 .req-summary-row:hover{background:var(--surface2)}
 .req-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--saffron-bg);color:var(--saffron);margin-top:4px}
-.req-badge.ok{background:#e3f5ec;color:var(--up)}
-.req-badge.no{background:#fde9e7;color:var(--down)}
+.req-badge.done{background:#e3f5ec;color:var(--up)}
 .blocked-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--down);color:#fff;margin-left:6px}
 .admin-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
 .admin-actions button{border:0;border-radius:10px;padding:10px;font-weight:700;background:var(--accent);color:#fff;font-size:13px}
 .admin-actions button.reject{background:var(--surface2);color:var(--down);border:1px solid var(--line)}
 .admin-actions button.blocked-btn{background:var(--down);color:#fff}
-.section-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.section-tabs button{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 6px;font-size:12px;font-weight:700}
-.section-tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .history-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .back-btn{width:36px;height:36px;border:0;border-radius:10px;background:var(--surface2);color:var(--accent);font-size:20px}
 .payment-image{display:block;width:240px;max-width:100%;max-height:320px;object-fit:contain;margin:10px auto;border-radius:10px}
@@ -99,11 +94,9 @@ label.f input,label.f textarea,select{width:100%;padding:12px;border:1.5px solid
 .sheet{width:100%;max-width:520px;max-height:90dvh;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:16px}
 .sh-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .x{border:0;background:var(--surface2);width:34px;height:34px;border-radius:50%;font-size:20px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.chips button{border:1px solid var(--line);background:var(--surface2);border-radius:99px;padding:6px 12px;font-weight:600}
 .code,.link-box{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface2);border-radius:12px;padding:10px 12px;margin-top:8px}
 .bank-summary{padding:12px;background:var(--surface2);border-radius:12px;display:grid;gap:4px}
-dialog.action-dialog{width:calc(100% - 28px);max-width:420px;border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--surface);color:var(--fg)}
+dialog.action-dialog{width:calc(100% - 28px);max-width:440px;border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--surface);color:var(--fg)}
 dialog.app-message{width:calc(100% - 36px);max-width:360px;border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--surface);color:var(--fg);text-align:center}
 </style>
 </head>
@@ -111,9 +104,6 @@ dialog.app-message{width:calc(100% - 36px);max-width:360px;border:1px solid var(
 <div id="app" class="wrap"></div>
 
 <script>
-var DEFAULT_CONFIG = { support:"", channel:"", channelTitle:"ऑफिशियल चैनल", depositTitle:"पैसे जमा करने की जानकारी", depositUrl:"", withdrawTitle:"पैसे निकालने की जानकारी", withdrawUrl:"", adTitle:"", adText:"", adImage:"", adUrl:"" };
-var CONFIG = Object.assign({}, DEFAULT_CONFIG);
-var APK_DOWNLOAD_URL = "https://github.com/Skking9516/grow-india/releases/download/v1.0/Grow.India.apk";
 var START_BALANCE = 0, TRADE_SECONDS = 60, FIXED_PCT = 4, MIN_STAKE = 1000;
 var COMMISSION_RATES = [10, 5, 3];
 var ADMIN_PIN = "246810";
@@ -125,7 +115,7 @@ var serverRev = 0, saveQueue = Promise.resolve();
 
 var db = { users:{}, session:null, settings:{ transferEnabled:true, referralEnabled:true, signalAsset:"" } };
 var route = "home", authMode = "login", sheet = null;
-var adminUnlocked = false, adminSection = "dashboard", adminReqFilter = "all";
+var adminUnlocked = false, adminSection = "dashboard";
 var adminSelectedReq = null, adminSelectedUser = null, adminTxPhone = null;
 
 try {
@@ -163,7 +153,6 @@ async function initServerData(){
       if(typeof data._rev==="number") serverRev = data._rev;
     }
   }catch(e){ console.error(e); }
-  Object.keys(CONFIG).forEach(function(k){ if(db.settings[k]!==undefined) CONFIG[k]=db.settings[k]; });
   try{
     var s = localStorage.getItem(KEY+"_session");
     if(s && db.users[s] && !db.users[s].blocked) db.session = s;
@@ -299,108 +288,143 @@ function findRequest(phone, id){
   return null;
 }
 
-function renderStatusSection(title, list, badgeClass){
-  var h = '<div class="card"><h3>'+title+' ('+list.length+')</h3>';
-  if(!list.length) return h + '<p class="empty">कोई रिकॉर्ड नहीं है।</p></div>';
-  h += '<div class="list">';
-  list.forEach(function(item){
-    var u = item.user, r = item.request;
-    h += '<div class="req-summary-row" data-act="admin-req-open" data-user="'+safeText(u.phone)+'" data-request="'+safeText(r.id)+'">' +
-      '<div><strong class="num">+91 '+safeText(u.phone)+'</strong><div class="hint">'+safeText(r.date||'')+'</div><span class="req-badge '+badgeClass+'">'+safeText(r.status)+'</span></div>' +
-      '<div style="display:flex;align-items:center;gap:8px"><strong class="num">'+inr(r.amount)+'</strong><span>›</span></div></div>';
+function renderRequestGroupList(title, items){
+  var out = '<div class="card" style="margin-top:12px"><h3>' + safeText(title) + ' (' + items.length + ')</h3>';
+  if(!items.length) return out + '<p class="empty">कोई रिकॉर्ड नहीं है।</p></div>';
+  out += '<div class="list">';
+  items.forEach(function(item){
+    var u = item.user, r = item.request, isPending = r.status === "लंबित";
+    out += '<div class="req-summary-row" data-act="admin-req-open" data-user="' + safeText(u.phone) + '" data-request="' + safeText(r.id) + '">' +
+      '<div><strong class="num" style="font-size:16px">+91 ' + safeText(u.phone) + '</strong>' +
+      '<div style="font-size:12px;color:var(--muted)">' + safeText(r.date || '') + '</div>' +
+      '<span class="req-badge ' + (isPending ? '' : 'done') + '">' + safeText(r.status || '') + '</span></div>' +
+      '<div style="text-align:right;display:flex;align-items:center;gap:10px"><strong class="num" style="font-size:17px">' + inr(r.amount) + '</strong><span style="font-size:22px;color:var(--muted)">›</span></div></div>';
   });
-  return h + '</div></div>';
+  return out + '</div></div>';
+}
+
+function renderAdminUserDetail(phone){
+  var u = db.users[phone];
+  if(!u) return '<div class="card"><p class="empty">यूज़र नहीं मिला।</p><button class="btn sm ghost" data-act="admin-user-back">← वापस</button></div>';
+  var isBlocked = !!u.blocked;
+  return '<div class="card">' +
+    '<div class="history-head"><button class="back-btn" data-act="admin-user-back">←</button>' +
+    '<div><h2>+91 ' + safeText(u.phone) + (isBlocked ? '<span class="blocked-badge">BLOCKED</span>' : '') + '</h2>' +
+    '<p class="note">बैलेंस: <strong class="num">' + inr(u.balance) + '</strong></p></div></div>' +
+    '<div class="kv">' +
+      '<div class="row"><div class="l">यूज़र / रेफ़र ID</div><strong>' + safeText(u.code || '—') + '</strong></div>' +
+      '<div class="row"><div class="l">बैंक</div><span>' + (u.bank ? safeText(u.bank.bankName) + ' · ' + masked(u.bank.account) : 'सेट नहीं है') + '</span></div>' +
+      '<div class="row"><div class="l">Deposit Hold / Trade Lock</div><span class="num">' + inr(depositHoldOf(u)) + ' / ' + inr(lockedOf(u)) + '</span></div>' +
+    '</div>' +
+    '<div class="admin-actions" style="margin-top:14px">' +
+      '<button class="' + (isBlocked ? '' : 'blocked-btn') + '" data-act="admin-toggle-block" data-user="' + u.phone + '">' + (isBlocked ? 'Unblock User' : 'Block User') + '</button>' +
+      '<button data-act="view-user-transactions" data-user="' + u.phone + '">Transactions देखें</button>' +
+      '<button data-act="admin-adjust" data-user="' + u.phone + '">बैलेंस बदलें</button>' +
+      '<button data-act="admin-lock" data-user="' + u.phone + '">Amount Lock</button>' +
+      '<button data-act="admin-release" data-user="' + u.phone + '">Trade Lock Release</button>' +
+      '<button data-act="admin-deposit-release" data-user="' + u.phone + '">जमा मूल राशि Release करें</button>' +
+      '<button data-act="admin-bank" data-user="' + u.phone + '">बैंक बदलें</button>' +
+      '<button data-act="admin-pin-reset" data-user="' + u.phone + '">PIN रीसेट</button>' +
+      '<button class="reject" data-act="admin-password" data-user="' + u.phone + '">पासवर्ड रीसेट</button>' +
+    '</div></div>';
+}
+
+function adminUserTransactionView(phone){
+  var u = db.users[phone];
+  if(!u) return '';
+  var rows = (u.requests || []).map(function(r){
+    return '<div class="row"><div><strong>' + (r.type === 'deposit' ? 'Deposit' : 'Withdraw') + ' · ' + inr(r.amount) + '</strong><div class="hint">' + safeText(r.date || '') + '</div></div><span>' + safeText(r.status || '') + '</span></div>';
+  }).join('');
+  return '<div class="card"><h3>Transactions (+91 ' + safeText(phone) + ')</h3>' + (rows || '<p class="empty">कोई ट्रांजैक्शन नहीं।</p>') + '</div>';
+}
+
+function openUserPopup(phone){
+  var old = document.getElementById("adminUserPopup");
+  if(old) old.remove();
+  var dlg = document.createElement("dialog");
+  dlg.id = "adminUserPopup";
+  dlg.className = "action-dialog";
+  dlg.innerHTML = renderAdminUserDetail(phone) + '<div style="margin-top:10px;text-align:right"><button class="btn sm ghost" id="closeUserPopup">बंद करें</button></div>';
+  document.body.appendChild(dlg);
+  dlg.querySelector("#closeUserPopup").onclick = function(){ dlg.close(); dlg.remove(); };
+  dlg.showModal();
 }
 
 function adminView(){
   if(!adminUnlocked) return '<div class="card"><h2>Admin Panel</h2><button class="btn" data-act="admin-login">Admin Login</button></div>';
-  var users = Object.keys(db.users).map(function(k){return db.users[k];});
+  var users = Object.keys(db.users).map(function(k){ return db.users[k]; });
   var out = '<div class="sh-h"><h2>Admin Panel</h2><button class="btn sm ghost" data-act="admin-logout">लॉक</button></div>';
 
-  if(adminSection==="dashboard"){
-    var reqs=[]; users.forEach(function(u){(u.requests||[]).forEach(function(r){reqs.push(r);});});
-    var pend = reqs.filter(function(r){return r.status==="लंबित";}).length;
-    return out + '<div class="admin-stat"><div class="card"><span>कुल यूज़र</span><br><strong>'+users.length+'</strong></div><div class="card"><span>Pending</span><br><strong>'+pend+'</strong></div></div>';
+  if(adminSection === "dashboard"){
+    var pend = 0;
+    users.forEach(function(u){ (u.requests||[]).forEach(function(r){ if(r.status==="लंबित") pend++; }); });
+    return out + '<div class="admin-stat"><div class="card"><span>कुल यूज़र</span><br><strong>'+users.length+'</strong></div><div class="card"><span>Pending</span><br><strong>'+pend+'</strong></div></div>' +
+      '<div class="card"><h2>एडमिन कंट्रोल</h2><div class="reset-box"><div><strong>पूरा सिस्टम रीसेट</strong></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="all">All Reset</button></div></div>';
   }
 
-  if(adminSection==="deposit" || adminSection==="withdraw"){
-    var isDep = adminSection==="deposit";
+  if(adminSection === "deposit" || adminSection === "withdraw"){
+    var isDep = adminSection === "deposit";
     var label = isDep ? "Deposit" : "Withdrawal";
     if(adminSelectedReq){
       var found = findRequest(adminSelectedReq.phone, adminSelectedReq.id);
-      if(!found){ adminSelectedReq=null; }
+      if(!found){ adminSelectedReq = null; }
       else{
-        var u=found.user, r=found.request, isPend=r.status==="लंबित";
-        out += '<div class="card"><div class="history-head"><button class="back-btn" data-act="admin-req-back">←</button><div><h2>'+label+' Details</h2><div class="hint">+91 '+safeText(u.phone)+'</div></div></div>' +
-          '<div class="kv"><div class="row"><span>राशि</span><strong class="num">'+inr(r.amount)+'</strong></div><div class="row"><span>स्थिति</span><strong>'+safeText(r.status)+'</strong></div></div>';
+        var u = found.user, r = found.request, isPending = r.status === "लंबित";
+        out += '<div class="card"><div class="history-head"><button class="back-btn" data-act="admin-req-back">←</button><div><h2>'+label+' Details</h2><p class="note">+91 '+safeText(u.phone)+'</p></div></div>' +
+          '<div class="kv"><div class="row"><div class="l">राशि</div><strong class="num">'+inr(r.amount)+'</strong></div><div class="row"><div class="l">स्थिति</div><strong>'+safeText(r.status)+'</strong></div></div>';
         if(isDep && r.proofPhoto) out += '<p class="note">UTR: <strong>'+safeText(r.utr||'')+'</strong></p><img class="payment-image" src="'+safeText(r.proofPhoto)+'" alt="Proof">';
         if(!isDep && r.bank) out += '<div class="bank-summary" style="margin-top:10px"><strong>'+safeText(r.bank.name)+'</strong><span>'+safeText(r.bank.bankName)+' · '+safeText(r.bank.account)+'</span><span>'+safeText(r.bank.ifsc)+'</span></div>';
-        if(isPend){
-          out += '<div class="admin-actions"><button data-act="request-approve" data-user="'+safeText(u.phone)+'" data-request="'+safeText(r.id)+'">✓ Approve</button><button class="reject" data-act="request-reject" data-user="'+safeText(u.phone)+'" data-request="'+safeText(r.id)+'">✕ Reject</button></div>';
-        }
+        if(isPending) out += '<div class="admin-actions"><button data-act="request-approve" data-user="'+safeText(u.phone)+'" data-request="'+safeText(r.id)+'">✓ Approve</button><button class="reject" data-act="request-reject" data-user="'+safeText(u.phone)+'" data-request="'+safeText(r.id)+'">✕ Reject</button></div>';
         return out + '</div>';
       }
     }
 
-    var list=[];
-    users.forEach(function(u){ (u.requests||[]).forEach(function(r){ if((isDep&&r.type==="deposit")||(!isDep&&r.type==="withdraw")) list.push({user:u,request:r}); }); });
-    list.sort(function(a,b){ return (b.request.createdAt||0)-(a.request.createdAt||0); });
-    var pending = list.filter(function(x){ return x.request.status==="लंबित"; });
-    var approved = list.filter(function(x){ return String(x.request.status||"").indexOf("स्वीकृत")===0; });
-    var rejected = list.filter(function(x){ return String(x.request.status||"").indexOf("अस्वीकृत")===0; });
+    var allReqs = [];
+    users.forEach(function(u){ (u.requests||[]).forEach(function(r){ if((isDep && r.type==="deposit") || (!isDep && r.type==="withdraw")) allReqs.push({user:u,request:r}); }); });
+    allReqs.sort(function(a,b){ return (b.request.createdAt||0)-(a.request.createdAt||0); });
+    var pendingList = allReqs.filter(function(x){ return x.request.status==="लंबित"; });
+    var approvedList = allReqs.filter(function(x){ return String(x.request.status||"").indexOf("स्वीकृत")===0; });
+    var rejectedList = allReqs.filter(function(x){ return String(x.request.status||"").indexOf("अस्वीकृत")===0; });
 
-    out += '<div class="card"><h2>'+label+'</h2><div class="section-tabs">' +
-      '<button class="'+(adminReqFilter==="all"?'active':'')+'" data-act="req-filter" data-v="all">तीनों</button>' +
-      '<button class="'+(adminReqFilter==="pending"?'active':'')+'" data-act="req-filter" data-v="pending">Pending ('+pending.length+')</button>' +
-      '<button class="'+(adminReqFilter==="approved"?'active':'')+'" data-act="req-filter" data-v="approved">Approved ('+approved.length+')</button>' +
-      '</div></div>';
-
-    if(adminReqFilter==="pending") return out + renderStatusSection("Pending "+label, pending, "");
-    if(adminReqFilter==="approved") return out + renderStatusSection("Approved "+label, approved, "ok");
-    return out +
-      renderStatusSection("Pending "+label, pending, "") +
-      renderStatusSection("Approved "+label, approved, "ok") +
-      renderStatusSection("Rejected "+label, rejected, "no");
+    out += '<div class="card"><h2>'+label+' Sections</h2><div class="reset-box"><div><strong>'+label+' रीसेट</strong></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="'+(isDep?'deposit':'withdrawal')+'">'+label+' Reset</button></div></div>';
+    out += renderRequestGroupList("Pending " + label, pendingList);
+    out += renderRequestGroupList("Approved " + label, approvedList);
+    out += renderRequestGroupList("Rejected " + label, rejectedList);
+    return out;
   }
 
-  if(adminSection==="users"){
+  if(adminSection === "users"){
     if(adminSelectedUser){
-      var u = db.users[adminSelectedUser];
-      if(!u){ adminSelectedUser=null; }
-      else{
-        return out + '<div class="card"><div class="history-head"><button class="back-btn" data-act="admin-user-back">←</button><div><h2>+91 '+safeText(u.phone)+(u.blocked?'<span class="blocked-badge">BLOCKED</span>':'')+'</h2><div class="hint">ID: '+safeText(u.code)+' · Balance: <strong class="num">'+inr(u.balance)+'</strong></div></div></div>' +
-          '<div class="admin-actions">' +
-            '<button class="'+(u.blocked?'':'blocked-btn')+'" data-act="admin-toggle-block" data-user="'+u.phone+'">'+(u.blocked?'Unblock User':'Block User')+'</button>' +
-            '<button data-act="admin-adjust" data-user="'+u.phone+'">बैलेंस बदलें</button>' +
-            '<button data-act="admin-lock" data-user="'+u.phone+'">Amount Lock</button>' +
-            '<button data-act="admin-deposit-release" data-user="'+u.phone+'">Hold Release</button>' +
-            '<button class="reject" data-act="admin-password" data-user="'+u.phone+'">पासवर्ड रीसेट</button>' +
-          '</div></div>';
-      }
+      out += renderAdminUserDetail(adminSelectedUser);
+      if(adminTxPhone === adminSelectedUser) out += adminUserTransactionView(adminTxPhone);
+      return out;
     }
-    out += '<div class="card"><h2>यूज़र लिस्ट</h2><label class="f">नंबर खोजें<input id="adminUserSearch" inputmode="numeric" placeholder="10 अंकों का नंबर"></label><div class="list" style="margin-top:8px">';
+    out += '<div class="card"><h2>यूज़र अकाउंट्स</h2><label class="f">मोबाइल नंबर से खोजें<input id="adminUserSearch" inputmode="numeric" placeholder="10 अंकों का नंबर लिखें"></label><div class="list" style="margin-top:8px">';
     users.forEach(function(u){
       out += '<div class="req-summary-row admin-user-card" data-phone="'+u.phone+'" data-act="admin-user-open" data-user="'+u.phone+'">' +
-        '<div><strong class="num">+91 '+safeText(u.phone)+'</strong>'+(u.blocked?'<span class="blocked-badge">BLOCKED</span>':'')+'<div class="hint">ID: '+safeText(u.code||'')+'</div><div class="num" style="font-weight:700;color:var(--accent)">'+inr(u.balance)+'</div></div><span>›</span></div>';
+        '<div><strong class="num" style="font-size:16px">+91 '+safeText(u.phone)+'</strong>'+(u.blocked?'<span class="blocked-badge">BLOCKED</span>':'') +
+        '<div style="font-size:12px;color:var(--muted)">ID: '+safeText(u.code||'—')+'</div>' +
+        '<div class="num" style="font-size:14px;color:var(--accent);font-weight:700;margin-top:2px">'+inr(u.balance)+'</div></div>' +
+        '<span style="font-size:22px;color:var(--muted)">›</span></div>';
     });
-    return out + '</div></div>';
+    return out + '</div><div class="reset-box"><div><strong>सभी यूज़र रीसेट</strong></div><button type="button" class="btn sm danger" data-act="admin-reset" data-scope="users">Users Reset</button></div></div>';
   }
 
-  if(adminSection==="signal"){
-    return out + '<div class="card"><h2>सिग्नल</h2><form id="signalForm" class="form"><select name="asset"><option value="">कोई सिग्नल नहीं</option>'+ASSETS.map(function(a){return '<option value="'+a.id+'" '+(db.settings.signalAsset===a.id?'selected':'')+'>'+a.sym+' · '+a.name+'</option>';}).join("")+'</select><button class="btn">सेव करें</button></form></div>';
+  if(adminSection === "signal"){
+    return out + '<div class="card"><h2>सिग्नल सेटिंग</h2><form id="signalForm" class="form"><select name="asset"><option value="">कोई सिग्नल नहीं</option>'+ASSETS.map(function(a){return '<option value="'+a.id+'" '+(db.settings.signalAsset===a.id?'selected':'')+'>'+a.sym+' · '+a.name+'</option>';}).join("")+'</select><button class="btn sm">सेव करें</button></form></div>';
   }
 
-  if(adminSection==="referral"){
-    return out + '<div class="card"><h2>कमीशन</h2>'+users.map(function(u){return '<div class="row"><span>+91 '+u.phone+'</span><strong class="num">'+inr(referralCommission(u))+'</strong></div>';}).join("")+'</div>';
+  if(adminSection === "referral"){
+    return out + '<div class="card"><h2>Referral Details</h2>'+users.map(function(u){return '<div class="row"><span>+91 '+u.phone+'</span><strong class="num">'+inr(referralCommission(u))+'</strong></div>';}).join("")+'</div>';
   }
 
-  if(adminSection==="earnings"){
-    var tot=0;
-    var rows = users.map(function(u){ var p=(u.trades||[]).reduce(function(s,t){return s+Number(t.pnl||0);},0); tot+=p; return '<div class="row"><span>+91 '+u.phone+'</span><strong class="num">'+inr(p)+'</strong></div>'; }).join("");
-    return out + '<div class="card"><h2>कमाई</h2>'+rows+'<h3>कुल: '+inr(tot)+'</h3></div>';
+  if(adminSection === "earnings"){
+    var net = 0;
+    var rows = users.map(function(u){ var p=(u.trades||[]).reduce(function(a,t){return a+Number(t.pnl||0);},0); net+=p; return '<div class="row"><span>+91 '+u.phone+'</span><strong class="num">'+inr(p)+'</strong></div>'; }).join("");
+    return out + '<div class="card"><h2>यूज़र ट्रेडिंग नेट P/L</h2>'+rows+'<h3>कुल: '+inr(net)+'</h3></div>';
   }
 
-  return out + '<div class="card"><h2>Ads / Settings</h2><p class="hint">Admin सेटिंग सक्रिय है।</p></div>';
+  return out + '<div class="card"><h2>Ads / Settings</h2><p class="hint">सेटिंग सक्रिय है।</p></div>';
 }
 
 function secsLeft(t){ return Math.max(0, Math.ceil((t.end-Date.now())/1000)); }
@@ -408,15 +432,10 @@ function settle(u, exit){
   var t=u.active, a=byId(t.aid);
   var pnl=Math.round(t.stake*Number(t.signalPct||0))/100;
   u.balance=Math.round((u.balance+t.stake+pnl)*100)/100;
-  u.trades=u.trades||[];
-  u.trades.unshift({name:a.name,stake:t.stake,pnl:pnl,at:Date.now()});
-  u.active=null; save();
-  return {pnl:pnl};
+  u.trades=u.trades||[]; u.trades.unshift({name:a.name,stake:t.stake,pnl:pnl,at:Date.now()});
+  u.active=null; save(); return {pnl:pnl};
 }
-function settleExpired(){
-  var u=me(); if(!u||!u.active||Date.now()<u.active.end) return;
-  settle(u, byId(u.active.aid).p);
-}
+function settleExpired(){ var u=me(); if(!u||!u.active||Date.now()<u.active.end) return; settle(u, byId(u.active.aid).p); }
 function drawSheet(){
   var a=byId(sheet.aid), u=me(); if(!u) return;
   var act=u.active && u.active.aid===a.id ? u.active : null;
@@ -456,7 +475,7 @@ function openAdminDialog(){
   d.querySelector("form").onsubmit=function(e){
     e.preventDefault();
     if(String(new FormData(e.target).get("pin"))!==ADMIN_PIN){ d.querySelector(".err").textContent="गलत PIN"; return; }
-    adminUnlocked=true; adminSection="dashboard"; adminSelectedReq=null; adminSelectedUser=null;
+    adminUnlocked=true; adminSection="dashboard"; adminSelectedReq=null; adminSelectedUser=null; adminTxPhone=null;
     try{ sessionStorage.setItem(ADMIN_SESSION_KEY,"1"); sessionStorage.setItem(ADMIN_SECTION_KEY,"dashboard"); }catch(err){}
     d.close(); d.remove(); route="admin"; location.hash="admin"; render();
   };
@@ -522,18 +541,36 @@ document.addEventListener("click",function(e){
   }
   else if(act==="wallet"){ openWalletDialog(v); }
   else if(act==="admin-login"){ openAdminDialog(); }
-  else if(act==="admin-logout"){ adminUnlocked=false; adminSelectedReq=null; adminSelectedUser=null; try{sessionStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(ADMIN_SECTION_KEY);}catch(err){} location.hash="profile"; route="profile"; render(); }
-  else if(act==="admin-section"){ adminSection=v; adminReqFilter="all"; adminSelectedReq=null; adminSelectedUser=null; try{sessionStorage.setItem(ADMIN_SECTION_KEY,v);}catch(err){} render(); window.scrollTo(0,0); }
-  else if(act==="req-filter"){ adminReqFilter=v; render(); }
+  else if(act==="admin-logout"){ adminUnlocked=false; adminSelectedReq=null; adminSelectedUser=null; adminTxPhone=null; try{sessionStorage.removeItem(ADMIN_SESSION_KEY);sessionStorage.removeItem(ADMIN_SECTION_KEY);}catch(err){} location.hash="profile"; route="profile"; render(); }
+  else if(act==="admin-section"){ adminSection=v; adminSelectedReq=null; adminSelectedUser=null; adminTxPhone=null; try{sessionStorage.setItem(ADMIN_SECTION_KEY,v);}catch(err){} render(); window.scrollTo(0,0); }
   else if(act==="admin-req-open"){ adminSelectedReq={phone:b.getAttribute("data-user"),id:b.getAttribute("data-request")}; render(); window.scrollTo(0,0); }
   else if(act==="admin-req-back"){ adminSelectedReq=null; render(); }
-  else if(act==="admin-user-open"){ adminSelectedUser=b.getAttribute("data-user"); render(); window.scrollTo(0,0); }
-  else if(act==="admin-user-back"){ adminSelectedUser=null; render(); }
+  else if(act==="admin-user-open"){
+    adminSelectedUser=b.getAttribute("data-user"); adminTxPhone=null; render();
+    if(window.innerWidth>=900) openUserPopup(adminSelectedUser);
+    else window.scrollTo(0,0);
+  }
+  else if(act==="admin-user-back"){ adminSelectedUser=null; adminTxPhone=null; render(); }
+  else if(act==="view-user-transactions"){ var p=b.getAttribute("data-user"); adminTxPhone=(adminTxPhone===p)?null:p; render(); }
   else if(act==="admin-toggle-block"){ var t=db.users[b.getAttribute("data-user")]; if(t){ t.blocked=!t.blocked; save(); render(); } }
   else if(act==="admin-adjust"){ var t=db.users[b.getAttribute("data-user")]; var raw=prompt("नया बैलेंस:",String(t.balance)); if(raw!==null && Number(raw)>=0){ t.balance=Number(raw); save(); render(); } }
   else if(act==="admin-lock"){ var t=db.users[b.getAttribute("data-user")]; var raw=prompt("लॉक राशि:",String(lockedOf(t))); if(raw!==null && Number(raw)>=0){ t.lockedAmount=Number(raw); save(); render(); } }
+  else if(act==="admin-release"){ var t=db.users[b.getAttribute("data-user")]; t.lockedAmount=0; save(); render(); }
   else if(act==="admin-deposit-release"){ var t=db.users[b.getAttribute("data-user")]; t.depositHoldAmount=0; save(); render(); }
+  else if(act==="admin-bank"){ var t=db.users[b.getAttribute("data-user")]; var bn=prompt("बैंक नाम:",t.bank?t.bank.bankName:""); var ac=prompt("खाता नंबर:",t.bank?t.bank.account:""); if(bn&&ac){ t.bank=Object.assign({},t.bank||{name:"User",ifsc:""},{bankName:bn,account:ac}); save(); render(); } }
+  else if(act==="admin-pin-reset"){ var np=prompt("नया Admin PIN (6 अंक):"); if(np&&np.length>=4){ ADMIN_PIN=np; showAppMessage("PIN अपडेट हुआ"); } }
   else if(act==="admin-password"){ var t=db.users[b.getAttribute("data-user")]; var np=prompt("नया पासवर्ड (min 6):"); if(np && np.length>=6){ t.pw=hash(np); save(); showAppMessage("पासवर्ड बदला गया"); } }
+  else if(act==="admin-reset"){
+    var scope=b.getAttribute("data-scope");
+    if(!confirm("रीसेट करें?")) return;
+    if(scope==="all"){ db.users={}; }
+    else if(scope==="users"){ db.users={}; }
+    else if(scope==="deposit" || scope==="withdrawal"){
+      var typ=(scope==="deposit")?"deposit":"withdraw";
+      Object.keys(db.users).forEach(function(k){ db.users[k].requests=(db.users[k].requests||[]).filter(function(r){return r.type!==typ;}); });
+    }
+    save(); render();
+  }
   else if(act==="request-approve" || act==="request-reject"){
     var found=findRequest(b.getAttribute("data-user"),b.getAttribute("data-request"));
     if(!found || found.request.status!=="लंबित") return;
